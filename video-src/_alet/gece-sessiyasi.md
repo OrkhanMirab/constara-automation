@@ -22,6 +22,7 @@ Bir işçi sessiya **2 gecə** işləyir, 2-ci gecənin sonunda növbəti işçi
 6. Hesabat (Azərbaycanca 4–6 sətir) + hər iki MP4 SendUserFile + `paylasim.md` (TikTok/YouTube; başlıq ≤100 simvol, açıklama linksiz).
 
 ## 3. Rotasiya (bu sessiyanın 2-ci gecəsinin SONUNDA)
+> ⚠ Sessiya zənciri dərinliyi limiti 8-dir (`get_session` → `lineage`). `create_session` limitə görə rədd olunsa: köhnə trigger-i SÖNDÜRMƏ, PushNotification ilə istifadəçiyə «yeni kök sessiya lazımdır» de; bu sessiya növbəti gecələri də işləməyə davam edir.
 Bu söhbətdə artıq bir gecə işi görülübsə (söhbət tarixçəsinə bax), hesabatdan sonra:
 1. `create_session(source_url="https://github.com/OrkhanMirab/constara-automation", title="Constara gecə işçisi <sabahkı tarix>", permission_mode="auto",
    prompt="Sən Constara gecə işçisisən. /home/user/constara-automation-da `git fetch origin main && git checkout -B claude/kind-goldberg-uxtrft origin/main`, sonra video-src/_alet/gece-sessiyasi.md-ni oxu və §1 Qurulumu indi et. Sonra gecə tapşırığını gözlə.")`
