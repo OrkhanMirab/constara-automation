@@ -16,28 +16,31 @@ import sound as S  # noqa: E402
 import m33_gitara as M33  # noqa: E402
 from m37_basketbol import noise  # noqa: E402
 
-FPS, DUR = 30, 26.0
-TT = dict(climbEnd=5.0, carIn=4.0, carStop=5.6, honk=[5.8, 6.5], turn=6.3, release=7.4, impact=8.4, carGo=9.15, dark=9.5, zero=9.8,
-          build=11.6, rain0=13.4, crumble=14.8, rain1=16.6, top=19.3, wide=19.8, end=19.8, cta=23.2)
-CAMS = [[0, 8.6, 3.1, 215], [4.0, 8.2, 3.0, 205], [5.6, 5.7, 3.6, 120], [9.8, 5.0, 1.5, 250, 'cut'], [11.6, 0, 0, 230, 'cut']]
+FPS, DUR = 30, 28.0
+TT = dict(climbEnd=5.0, carIn=4.0, carStop=5.6, honk=[5.8, 6.5], turn=6.3, release=7.6, impact=9.2, carGo=9.5, dark=10.0, zero=10.3,
+          build=12.4, rain0=14.0, crumble=15.4, rain1=17.2, top=20.0, wide=20.5, end=20.5, cta=24.6)
+CAMS = [[0, 8.6, 3.1, 215], [4.0, 8.2, 3.0, 205], [5.6, 5.7, 3.6, 120], [10.3, 5.0, 1.5, 250, 'cut'], [12.4, 0, 0, 230, 'cut']]
+# yaxın plan reaksiyalar (emosiya): [başla, bitir, ifadə, kim]
+CUS = [[1.9, 2.95, 'love', 'boy'], [6.55, 7.35, 'tempt', 'girl'], [7.65, 8.4, 'shock', 'boy'], [10.9, 12.25, 'sad', 'boy'],
+       [16.05, 17.0, 'grit', 'boy'], [22.0, 23.3, 'proud', 'boy']]
 NST, SW, RISE = 31, .3, .18
 TEXTS = [
     (0.15, 3.0, "SHE HELD THE LADDER.", "gold"),
-    (3.1, 5.6, "HE CLIMBED.", "green"),
-    (5.7, 7.35, "THEN SOMEONE HONKED.", "red"),
-    (7.4, 9.5, "SHE LET GO.", "red"),
-    (9.8, 11.5, "DAY 0.\nNO LADDER. NO ONE.", "red"),
-    (11.6, 14.7, "SO HE BUILT STAIRS.", "green"),
-    (14.8, 16.5, "DAY 120. THEY CRUMBLED.", "red"),
-    (16.6, 19.7, "HE KEPT BUILDING.", "green"),
-    (19.8, 23.1, "BUILD STAIRS.\nNOT LADDERS OTHERS HOLD.", "gold"),
-    (23.2, 26.0, "SEND THIS TO SOMEONE\nSTARTING FROM ZERO.", "gold"),
+    (3.1, 5.6, "HE CLIMBED FOR\nBOTH OF THEM.", "green"),
+    (5.7, 7.55, "THEN SOMEONE HONKED.", "red"),
+    (7.6, 10.0, "SHE LET GO.", "red"),
+    (10.3, 12.3, "DAY 0.\nNO LADDER. NO ONE.", "red"),
+    (12.4, 15.3, "SO HE BUILT STAIRS.", "green"),
+    (15.4, 17.1, "DAY 120. THEY CRUMBLED.", "red"),
+    (17.2, 20.4, "HE KEPT BUILDING.", "green"),
+    (20.5, 24.5, "BUILD STAIRS.\nNOT LADDERS OTHERS HOLD.", "gold"),
+    (24.6, 28.0, "SEND THIS TO SOMEONE\nSTARTING FROM ZERO.", "gold"),
 ]
-VO = [(0.25, "She held the ladder."), (3.2, "He climbed."), (5.8, "Then someone honked."), (7.5, "She let go."),
-      (9.95, "Day zero. No ladder. No one."), (11.7, "So he built stairs."), (14.9, "Day one twenty. They crumbled."),
-      (16.7, "He kept building."), (19.9, "Build stairs. Not ladders others hold."), (23.3, "Send this to someone starting from zero.")]
+VO = [(0.25, "She held the ladder."), (3.2, "He climbed for both of them."), (5.8, "Then someone honked."), (7.8, "She let go."),
+      (10.45, "Day zero. No ladder. No one."), (12.5, "So he built stairs."), (15.5, "Day one twenty. They crumbled."),
+      (17.3, "He kept building."), (20.6, "Build stairs. Not ladders others hold."), (24.7, "Send this to someone starting from zero.")]
 DAYS = [[TT['build'], 1], [TT['crumble'], 120], [TT['top'], 365]]
-TL = dict(fps=FPS, dur=DUR, times=TT, cams=CAMS, texts=TEXTS, days=DAYS, crumbleStep=21, stride=1.4)
+TL = dict(fps=FPS, dur=DUR, times=TT, cams=CAMS, cus=CUS, texts=TEXTS, days=DAYS, crumbleStep=21, stride=1.4)
 
 
 def eio(u): return .5 - .5 * math.cos(math.pi * min(1, max(0, u)))
@@ -109,19 +112,34 @@ def audio(path):
     for j in range(8): fx.add(TT['crumble'] + .05 + j * .09, tok(.7, 90 + j), pan=-.3)
     n = int((TT['rain1'] - TT['rain0']) * S.SR); x = np.arange(n) / S.SR; d = TT['rain1'] - TT['rain0']
     fx.add(TT['rain0'], (S.bp(noise(n, 12), 1200, 7000) * np.minimum(1, np.minimum(x / .5, (d - x) / .5)) * .045).astype(np.float32))
-    # musiqi
-    for k, ch in enumerate(['C', 'Am', 'F', 'G']):
-        mus.add(.1 + k * 1.4, S.pad(ch, 1.5, cut=900, v=.16, att=.3))
-    mus.add(5.7, S.pad('Am', 2.8, cut=420, v=.16, att=.6)); mus.add(TT['release'] - .4, S.riser(.5, .3))
+    # musiqi: piano emosional qövs (isti → gərgin → sükut → kədər → qurulma → zəfər)
+    def arp(t0, ch, d, v, step=.35):
+        notes = S.CHORDS[ch][1][1:]; k = 0; t = t0
+        while t < t0 + d - .05:
+            mus.add(t, S.piano(S.hz(notes[k % len(notes)]), 1.6, v)); t += step; k += 1
+    for k, ch in enumerate(['C', 'G', 'Am', 'F']):
+        arp(.1 + k * 1.4, ch, 1.4, .5); mus.add(.1 + k * 1.4, S.piano(S.hz(S.CHORDS[ch][0].replace('1', '2')), 2.2, .45))
+    mus.add(5.7, S.pad('Am', 2.0, cut=380, v=.2, att=.5)); mus.add(5.7, S.piano(S.hz('A1'), 2.5, .6))
+    for j in range(3): fx.add(5.9 + j * .55, S.heartbeat(.35 + .1 * j))
+    mus.add(7.65, S.piano(S.hz('E5'), 3.0, .8)); mus.add(7.65, S.rev_swell(.6, .5))
+    for t0, nm in [(10.5, 'A4'), (11.1, 'G4'), (11.7, 'E4'), (12.15, 'C4')]:
+        mus.add(t0, S.piano(S.hz(nm), 2.4, .6))
+    mus.add(10.4, S.pad('Am', 2.0, cut=350, v=.14, att=.6))
     for k, ch in enumerate(['Am', 'F', 'C', 'G', 'Am', 'F']):
-        t0 = TT['build'] + k * 1.35; mus.add(t0, S.pad(ch, 1.5, cut=500 + 60 * k, v=.15 + .015 * k, att=.3))
+        t0 = TT['build'] + k * 1.35
+        if TT['crumble'] - .05 < t0 < TT['crumble'] + .7: continue
+        arp(t0, ch, 1.35, .35 + .03 * k, step=.225)
     t0 = TT['build'] + 1.35
     while t0 < TT['wide'] - .3:
-        mus.add(t0, S.kick(.18 + .12 * (t0 - TT['build']) / 8)); t0 += .45
+        if not (TT['crumble'] < t0 < TT['crumble'] + .7): mus.add(t0, S.kick(.16 + .12 * (t0 - TT['build']) / 8))
+        t0 += .45
     mus.add(TT['wide'] - 1.2, S.riser(1.2, .5)); mus.add(TT['wide'], S.shimmer('C', 3.0, 1.0)); fx.add(TT['wide'], S.whoosh(.8, .7))
-    for k, ch in enumerate(['C', 'G', 'Am', 'F', 'C']):
+    for k, ch in enumerate(['C', 'G', 'Am', 'F', 'C', 'G']):
         t0 = TT['wide'] + k * 1.25
-        mus.add(t0, S.strings(ch, 1.45, v=.42 + .05 * k, att=.25)); mus.add(t0, S.sub(ch, 1.3, v=.3)); mus.add(t0, S.kick(.3))
+        mus.add(t0, S.strings(ch, 1.45, v=.38 + .05 * k, att=.25)); mus.add(t0, S.sub(ch, 1.3, v=.28)); mus.add(t0, S.kick(.28))
+    for j, nm in enumerate(['E5', 'D5', 'C5', 'G4', 'E5', 'G5', 'C6']):
+        mus.add(TT['wide'] + .1 + j * .62, S.piano(S.hz(nm), 2.0, .55))
+    mus.add(22.0, S.shimmer('C', 2.5, .9))
     m = S.apply_reverb(mus.x, S.reverb_ir(2.0), .22)[:N]; f = S.apply_reverb(fx.x, S.reverb_ir(.7, 6000, 5), .12)[:N]
     vo = M33.voice_track(N)
     out = S.mix(vo, m, f, duck_db=8.0)[:N] if vo is not None else (m * .6 + f * .9)[:N]
@@ -146,7 +164,7 @@ def scene_html():
             'html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}\n</style></head><body>\n'
             '<canvas id="c" width="1080" height="1920"></canvas>\n<script>\n/*TL*/\n')
     stairs = 'const SW = .3, RISE = .18, stairY = x => x < 0 ? 0 : (Math.floor(x / SW) + 1) * RISE;\n'
-    return head + rig + '\n' + stairs + m[cp0:cp1] + '\n' + open(os.path.join(HERE, 't02_body.js')).read() + '\n</script></body></html>\n'
+    return head + rig + '\n' + stairs + m[cp0:cp1] + '\n' + open(os.path.join(HERE, 't02_body.js')).read() + '\n' + open(os.path.join(HERE, 't02_cu.js')).read() + '\n</script></body></html>\n'
 
 
 def run(scr):

@@ -50,6 +50,8 @@ Sərhədlər: başqasının videosunu, səhnəsini, mətnini, personajını, mus
   **`plan/<sabah>-test.json` artıq varsa (istifadəçi/ana sessiya qoyub) — ÜSTÜNƏ YAZMA**, öz videonu növbəti boş günə (`<sabah+1>-test.json`) yaz.
   `python3 plan.py plan/<sabah>-test.json` ilə yoxla, `git push origin HEAD:main`.
 
+- **Emosiya məcburidir** (istifadəçi 11-30): ssenari skill-i §5a — emosional qövs + yaxın plan üz reaksiyaları (`t02_cu.js`) + emosional musiqi. İstifadəçi hekayə tərzini də istəyir: həftədə ən azı 1 hekayə testi.
+
 ### 4. Yaddaş və hesabat
 - `video-src/_alet/test-jurnali.md`: cədvəl (tarix | T## | hipotez | dəyişən | nəticə | qərar) + «Öyrəndiklərim» (yeni qaydalar).
 - `video-src/_alet/viral-arastirma.md`: yeni tapıntılar (mənbə linki ilə, kopyalanmayan ümumi dərs kimi). Köhnəlmiş fikri sil.

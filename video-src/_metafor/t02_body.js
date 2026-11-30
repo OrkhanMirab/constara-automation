@@ -215,14 +215,15 @@ window.draw = function (t) {
   if (t < TT.zero) sceneLadder(t); else if (t < TT.build) sceneZero(t); else J = sceneBuild(t);
   rain(t);
   X.setTransform(1, 0, 0, 1, 0, 0);
+  const CU = closeup(t);
   if (t >= TT.zero && t < TT.build) { X.fillStyle = `rgba(10,14,22,${.35 * (1 - seg(t, TT.zero, TT.zero + 1.2))})`; X.fillRect(0, 0, W, H); }
   if (t >= TT.dark && t < TT.zero) { X.fillStyle = `rgba(0,0,0,${.9 * seg(t, TT.dark, TT.zero)})`; X.fillRect(0, 0, W, H); }
   // HUD
-  if (t >= TT.zero && t < TT.build) pill('DAY 0', W / 2, 400, '#D8403A');
-  if (t >= TT.build && t < TT.end) { const d = Math.round(dayAt(t)); pill('DAY ' + d, W / 2, 400, t > TT.crumble && t < TT.crumble + 1.2 ? '#D8403A' : 'rgba(11,18,32,.82)');
+  if (!CU && t >= TT.zero && t < TT.build) pill('DAY 0', W / 2, 400, '#D8403A');
+  if (!CU && t >= TT.build && t < TT.end) { const d = Math.round(dayAt(t)); pill('DAY ' + d, W / 2, 400, t > TT.crumble && t < TT.crumble + 1.2 ? '#D8403A' : 'rgba(11,18,32,.82)');
     pill('STEPS ' + Math.floor(Math.min(NST, stepsAt(t))) + '/' + NST, W / 2, 490, 'rgba(38,150,90,.9)'); }
-  if (J && t < TT.top) { for (const s of STEP_POPS) if (t >= s && t < s + .6) pop(t, s, '+1', GREEN, sx(J.head[0]) + 120, sy(J.head[1]) - 40); }
-  if (t >= TT.crumble && t < TT.crumble + .9 && J) pop(t, TT.crumble + .1, '−5', '#FF5A4E', sx(J.head[0]) + 130, sy(J.head[1]) - 40);
+  if (!CU && J && t < TT.top) { for (const s of STEP_POPS) if (t >= s && t < s + .6) pop(t, s, '+1', GREEN, sx(J.head[0]) + 120, sy(J.head[1]) - 40); }
+  if (!CU && t >= TT.crumble && t < TT.crumble + .9 && J) pop(t, TT.crumble + .1, '−5', '#FF5A4E', sx(J.head[0]) + 130, sy(J.head[1]) - 40);
   if (t >= TT.cta) { X.globalAlpha = seg(t, TT.cta, TT.cta + .3); X.font = '44px MO'; X.textAlign = 'center'; X.fillStyle = '#0b1220'; X.fillText('@constara.app', W / 2, 1560); X.globalAlpha = 1; }
   caption(t);
 };
