@@ -1,0 +1,16 @@
+{
+  "instagram": {
+    "error": "video upload -> HTTP 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}"
+  },
+  "facebook": {
+    "video_id": "2484414778752546",
+    "permalink": "https://www.facebook.com/reel/2484414778752546/"
+  },
+  "youtube": {
+    "video_id": "sgct3j_6w_E",
+    "permalink": "https://www.youtube.com/shorts/sgct3j_6w_E",
+    "title": "You can't score from the couch. #Shorts",
+    "privacy": "private"
+  },
+  "posted_at": "2026-11-30T13:32:26.217591+00:00"
+}
