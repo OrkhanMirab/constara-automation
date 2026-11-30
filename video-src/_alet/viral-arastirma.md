@@ -21,3 +21,10 @@ Mənbələr əsasən bloq/alət satıcılarıdır (rəqəmlər yoxlanmayıb). In
 1. Psixologiya «adlı effekt» seriyası (sabit maskot, 20–30 s).
 2. Finans «kiçik xərc → böyük rəqəm» (M31 üslubu).
 3. «X vs Y» kontrast — yeni işıqlı motion üslubunda.
+
+## 11-30 araşdırması (YouTube Shorts outlier-ləri, nişdə milyonluq animasiyalar)
+- «THE CHOICE» (26M), «DISCIPLINE» (6.7M), «How to be more disciplined» (5.7M), «Doomer's path to Happiness» (4.7M), «Why you should never take a break» (2M, gülməli).
+- Ortaq: **bir personaj, yaxın plan, üzdə güclü emosiya, transformasiya (öncə → sonra)**; örtükdə üz/ifadə. Bizdə fiqurlar kiçik və üz görünmür.
+- Gülməli/absurd ton («never take a break») da milyonlara çıxır → test: yumor.
+- Ümumi Reels siqnalları (vendor bloqları, yoxlanmamış): tamamlama + təkrar baxış, DM göndərmə izləməyənlərə çatmada like-dan 3–5× ağır, qısa tamamlanan video uzun zəifdən üstündür.
+- Test sırası: T01 yaxın plan üz transformasiyası → yumor/absurd ton → «sən hansısan?» seçim → kinetik qısa fakt.

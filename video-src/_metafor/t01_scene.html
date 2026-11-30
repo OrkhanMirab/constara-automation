@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:MO;src:url(file:///usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf)}
+@font-face{font-family:IN;src:url(file:///usr/share/fonts/opentype/inter/InterDisplay-Bold.otf)}
+html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+/*TL*/
+// T01 «Güzgü» (test xətti, 11-30): yaxın plan tək personaj, üz transformasiyası. Ssenari t01_guzgu.py başında.
+const T = window.TL, W = 1080, H = 1920, c = document.getElementById('c'), x = c.getContext('2d');
+const MX = 80, MY = 330, MW = 920, MH = 1190;           // güzgü
+const cl = v => Math.min(1, Math.max(0, v)), L = (a, b, u) => a + (b - a) * u;
+const ease = u => u * u * (3 - 2 * u);
+function hex(h) { h = h.replace('#', ''); return [0, 2, 4].map(i => parseInt(h.substr(i, 2), 16)); }
+function mix(a, b, u) { const A = hex(a), B = hex(b); return `rgb(${A.map((v, i) => Math.round(L(v, B[i], u))).join(',')})`; }
+function mix3(a, b, c2, u) { return u < .5 ? mix(a, b, u * 2) : mix(b, c2, (u - .5) * 2); }
+function rr(X, Y, w, h, r) { x.beginPath(); x.roundRect(X, Y, w, h, r); }
+function rnd(i) { const s = Math.sin(i * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); }
+
+function cutAt(t) {
+  let i = 0;
+  for (let k = 0; k < T.cuts.length; k++) if (t >= T.cuts[k][0]) i = k;
+  return i;
+}
+function progOfDay(d) { return Math.sqrt((d - 1) / 364); }
+const BLINKS = [0.9, 3.3, 7.9, 10.4, 13.1, 15.6];
+function blink(t) { let b = 0; for (const bt of BLINKS) b = Math.max(b, Math.exp(-(((t - bt) / .07) ** 2))); return b; }
+
+// ---------- arxa plan (real divar) ----------
+function wall(p) {
+  x.fillStyle = mix('#2b3340', '#e3edf1', p); x.fillRect(0, 0, W, H);
+  x.strokeStyle = mix('#232a35', '#cbd8de', p); x.lineWidth = 3;
+  for (let yy = 0; yy < H; yy += 120) { x.beginPath(); x.moveTo(0, yy); x.lineTo(W, yy); x.stroke(); }
+  for (let xx = 0; xx < W; xx += 120) { x.beginPath(); x.moveTo(xx, 0); x.lineTo(xx, H); x.stroke(); }
+}
+
+// ---------- güzgüdəki otaq ----------
+function room(p, X0, Y0, w, h) {
+  x.fillStyle = mix3('#252c3a', '#d9c7b4', '#f6ead9', p); x.fillRect(X0, Y0, w, h);
+  // pəncərə
+  const wx = X0 + w * .08, wy = Y0 + h * .1, ww = w * .24, wh = h * .25;
+  const g = x.createLinearGradient(0, wy, 0, wy + wh);
+  g.addColorStop(0, mix3('#0d1530', '#f08a5d', '#6cc3f0', p)); g.addColorStop(1, mix3('#1b2540', '#ffd39a', '#bfe6fb', p));
+  x.fillStyle = g; x.fillRect(wx, wy, ww, wh);
+  if (p > .35) { x.globalAlpha = cl((p - .35) * 3); x.fillStyle = '#fff3b0'; x.beginPath(); x.arc(wx + ww * .65, wy + wh * L(.85, .3, cl((p - .35) * 1.6)), ww * .16, 0, 7); x.fill(); x.globalAlpha = 1; }
+  if (p < .3) { x.fillStyle = '#ffffff'; for (let i = 0; i < 6; i++) { x.globalAlpha = (1 - p / .3) * .8; x.fillRect(wx + rnd(i) * ww, wy + rnd(i + 9) * wh * .7, 3, 3); } x.globalAlpha = 1; }
+  x.strokeStyle = mix('#11151d', '#ffffff', p); x.lineWidth = 12; x.strokeRect(wx, wy, ww, wh);
+  x.beginPath(); x.moveTo(wx + ww / 2, wy); x.lineTo(wx + ww / 2, wy + wh); x.moveTo(wx, wy + wh / 2); x.lineTo(wx + ww, wy + wh / 2); x.lineWidth = 7; x.stroke();
+  // günəş şüası
+  if (p > .45) {
+    x.globalAlpha = cl((p - .45) * 2) * .22; x.fillStyle = '#fff1c4';
+    x.beginPath(); x.moveTo(wx, wy); x.lineTo(wx + ww, wy); x.lineTo(X0 + w * .95, Y0 + h); x.lineTo(X0 + w * .25, Y0 + h); x.fill(); x.globalAlpha = 1;
+  }
+  // rəf + dəsmal
+  x.fillStyle = mix('#3a3f4a', '#ffffff', p); x.fillRect(X0 + w * .7, Y0 + h * .22, w * .3, 16);
+  x.fillStyle = mix('#3c4a5c', '#7fc8a9', p); rr(X0 + w * .78, Y0 + h * .22 + 16, w * .12, h * .2, 14); x.fill();
+}
+
+// ---------- personaj ----------
+function person(p, t, cx, cy, s, setback) {
+  const mood = setback ? 0 : p;
+  x.save(); x.translate(cx, cy); x.scale(s, s);
+  const slump = (1 - mood) * 46, sh = 250 + 40 * mood;
+  const skin = mix('#a99c93', '#eab58e', mood), skinD = mix('#8d8079', '#cf9470', mood);
+  // gövdə
+  x.fillStyle = mix('#555c68', '#2c9d6c', mood);
+  x.beginPath(); x.moveTo(-sh, 1000); x.lineTo(-sh, 560); x.bezierCurveTo(-sh, 330 + slump, -sh * .55, 255 + slump, 0, 250 + slump);
+  x.bezierCurveTo(sh * .55, 255 + slump, sh, 330 + slump, sh, 560); x.lineTo(sh, 1000); x.closePath(); x.fill();
+  if (mood < .45) { // kapüşon ipləri
+    x.strokeStyle = '#d9dde3'; x.lineWidth = 7; x.globalAlpha = 1 - mood / .45;
+    x.beginPath(); x.moveTo(-40, 290 + slump); x.lineTo(-48, 400 + slump); x.moveTo(40, 290 + slump); x.lineTo(48, 400 + slump); x.stroke(); x.globalAlpha = 1;
+  }
+  // boyun
+  x.fillStyle = skinD; rr(-52, 150 + slump * .6, 104, 140, 30); x.fill();
+  x.fillStyle = mix('#4a515c', '#25885c', mood); x.beginPath(); x.ellipse(0, 262 + slump, 78, 26, 0, 0, Math.PI); x.fill();
+  x.translate(0, slump * .9); x.rotate((1 - mood) * .05);
+  // qulaqlar
+  x.fillStyle = skinD;
+  for (const sg of [-1, 1]) { x.beginPath(); x.ellipse(sg * 150, 10, 28, 46, 0, 0, 7); x.fill(); }
+  // baş
+  x.fillStyle = skin; x.beginPath();
+  x.moveTo(-150, -20); x.bezierCurveTo(-150, -230, 150, -230, 150, -20);
+  x.bezierCurveTo(150, 110, 90, 190, 0, 196); x.bezierCurveTo(-90, 190, -150, 110, -150, -20); x.fill();
+  // tük (saqqal kölgəsi)
+  if (mood < .7) {
+    x.fillStyle = '#3b302a'; x.globalAlpha = (1 - mood / .7) * .5;
+    for (let i = 0; i < 160; i++) { const a = rnd(i) * Math.PI, r = 120 + rnd(i + 5) * 70; const px = Math.cos(a) * r * .78, py = 40 + Math.sin(a) * r * .8; if (py > 70) x.fillRect(px, py, 4, 4); }
+    x.globalAlpha = 1;
+  }
+  // yanaq qızartısı
+  x.fillStyle = '#ff8a7a'; x.globalAlpha = mood * .22;
+  for (const sg of [-1, 1]) { x.beginPath(); x.ellipse(sg * 88, 62, 34, 20, 0, 0, 7); x.fill(); } x.globalAlpha = 1;
+  // gözlər
+  const bl = blink(t), lid = cl(.5 * (1 - mood) + bl), look = (1 - mood) * 10;
+  for (const sg of [-1, 1]) {
+    const ex = sg * 66, ey = -18;
+    // torbalar
+    x.strokeStyle = '#7d5f7a'; x.lineWidth = 8; x.globalAlpha = (1 - mood) * .75;
+    x.beginPath(); x.arc(ex, ey + 18, 36, .2 * Math.PI, .8 * Math.PI); x.stroke(); x.globalAlpha = 1;
+    x.save(); x.beginPath(); x.ellipse(ex, ey, 40, 26, 0, 0, 7); x.clip();
+    x.fillStyle = mood < .3 ? mix('#e7d9d4', '#ffffff', mood / .3) : '#fff'; x.fillRect(ex - 45, ey - 30, 90, 60);
+    x.fillStyle = '#5a3d2b'; x.beginPath(); x.arc(ex + sg * -2, ey + look, 17, 0, 7); x.fill();
+    x.fillStyle = '#1b1210'; x.beginPath(); x.arc(ex + sg * -2, ey + look, 8, 0, 7); x.fill();
+    x.fillStyle = '#fff'; x.beginPath(); x.arc(ex + sg * -2 + 6, ey + look - 6, 5, 0, 7); x.fill();
+    // göz qapağı
+    x.fillStyle = skinD; x.fillRect(ex - 45, ey - 30, 90, 4 + 52 * lid);
+    x.restore();
+    x.strokeStyle = '#3a2a22'; x.lineWidth = 5; x.beginPath(); x.ellipse(ex, ey, 40, 26, 0, Math.PI * 1.05, Math.PI * 1.95); x.stroke();
+    // qaş
+    const inner = (1 - mood) * -14, by = -72 - 12 * mood;
+    x.strokeStyle = '#33241c'; x.lineWidth = 15; x.lineCap = 'round';
+    x.beginPath(); x.moveTo(sg * 108, by + 6 + (1 - mood) * 10); x.quadraticCurveTo(sg * 70, by - 10 - 4 * mood, sg * 30, by + inner + 4); x.stroke();
+  }
+  // burun
+  x.strokeStyle = skinD; x.lineWidth = 8; x.lineCap = 'round';
+  x.beginPath(); x.moveTo(-6, 0); x.quadraticCurveTo(-26, 58, 4, 64); x.stroke();
+  // ağız
+  const cv = -22 + 54 * mood, mw = 62 + 22 * mood;
+  if (mood > .82) {
+    const o = (mood - .82) / .18;
+    x.fillStyle = '#7a2a2a'; x.beginPath(); x.moveTo(-mw, 112); x.quadraticCurveTo(0, 112 + cv * 1.25 + 18 * o, mw, 112); x.quadraticCurveTo(0, 112 + 6, -mw, 112); x.fill();
+    x.fillStyle = '#fff'; x.beginPath(); x.moveTo(-mw * .8, 114); x.quadraticCurveTo(0, 114 + 22 * o, mw * .8, 114); x.quadraticCurveTo(0, 118, -mw * .8, 114); x.fill();
+  }
+  x.strokeStyle = '#7a3b34'; x.lineWidth = 9; x.beginPath(); x.moveTo(-mw, 112 - cv * .15); x.quadraticCurveTo(0, 112 + cv, mw, 112 - cv * .15); x.stroke();
+  // saç
+  x.fillStyle = '#2e211a';
+  x.beginPath(); x.ellipse(0, -60, 160, 160, 0, Math.PI * 1.03, Math.PI * 1.97);
+  x.quadraticCurveTo(80, -150 + 20 * mood, -10, -132); x.quadraticCurveTo(-100, -120, -158, -70); x.fill();
+  const mess = cl(1 - mood * 1.8);
+  if (mess > 0) {
+    for (let i = 0; i < 16; i++) {
+      const a = Math.PI * (1.08 + .84 * i / 15), bx = Math.cos(a) * 150, by = -60 + Math.sin(a) * 155;
+      const len = (34 + rnd(i) * 50) * mess, da = (rnd(i + 30) - .5) * 1.2;
+      x.beginPath(); x.moveTo(bx - 16 * Math.sin(a), by + 16 * Math.cos(a)); x.lineTo(bx + Math.cos(a + da) * len, by + Math.sin(a + da) * len);
+      x.lineTo(bx + 16 * Math.sin(a), by - 16 * Math.cos(a)); x.fill();
+    }
+  }
+  x.restore();
+}
+
+// ---------- tezgah + vərdiş ikonları ----------
+function counter(p, t, ci, setback) {
+  const y0 = MY + MH;
+  x.fillStyle = mix('#3d4552', '#ffffff', p); rr(30, y0 - 10, W - 60, 90, 22); x.fill();
+  x.fillStyle = mix('#2a303b', '#d6e2e8', p); x.fillRect(60, y0 + 80, W - 120, 210);
+  // yığılan vərdişlər
+  const n = setback ? 0 : Math.min(T.icons.length, Math.floor(p * (T.icons.length + .6)));
+  x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = '70px "Noto Color Emoji"';
+  for (let i = 0; i < n; i++) x.fillText(T.icons[i], 150 + i * 112, y0 + 36);
+  if (p < .12 || setback) { x.font = '78px "Noto Color Emoji"'; x.fillText('📱', setback ? 540 : 150, y0 + 36); }
+}
+
+function pop(t, t0, txt, color, X, Y) {
+  const u = (t - t0) / .55; if (u < 0 || u > 1) return;
+  x.globalAlpha = 1 - u * u; x.font = 'bold 64px IN'; x.textAlign = 'center'; x.textBaseline = 'middle';
+  x.lineWidth = 10; x.strokeStyle = '#0b1220'; x.strokeText(txt, X, Y - 90 * u); x.fillStyle = color; x.fillText(txt, X, Y - 90 * u); x.globalAlpha = 1;
+}
+
+const COL = { gold: '#F7C04A', green: '#26D67F', red: '#FF5A4E', white: '#ffffff' };
+function caption(t) {
+  for (const [a, b, txt, col] of T.texts) {
+    if (t < a || t >= b) continue;
+    const u = cl((t - a) / .18), o = cl((b - t) / .15);
+    x.globalAlpha = Math.min(u, o); const lines = txt.split('\n');
+    x.font = 'bold 76px IN'; x.textAlign = 'center'; x.textBaseline = 'middle';
+    lines.forEach((ln, i) => {
+      const Y = (lines.length > 1 ? 150 : 200) + i * 92 + (1 - ease(u)) * 20;
+      x.lineWidth = 16; x.lineJoin = 'round'; x.strokeStyle = '#0b1220'; x.strokeText(ln, W / 2, Y);
+      x.fillStyle = (lines.length > 1 && i === 0 && col !== 'white') ? '#ffffff' : COL[col]; x.fillText(ln, W / 2, Y);
+    });
+    x.globalAlpha = 1;
+  }
+}
+
+function dayPill(d, X, Y, red) {
+  const s = 'DAY ' + d; x.font = '50px MO'; const w = x.measureText(s).width + 56;
+  x.fillStyle = red ? '#d8403a' : 'rgba(11,18,32,.82)'; rr(X - w / 2, Y - 38, w, 76, 38); x.fill();
+  x.fillStyle = '#fff'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(s, X, Y + 2);
+}
+
+function mirrorFrame(p) {
+  x.lineWidth = 26; x.strokeStyle = mix('#1b1f27', '#c9a36a', p); rr(MX, MY, MW, MH, 60); x.stroke();
+  x.lineWidth = 6; x.strokeStyle = 'rgba(255,255,255,.25)'; rr(MX + 16, MY + 16, MW - 32, MH - 32, 48); x.stroke();
+}
+
+function glare() {
+  x.save(); rr(MX, MY, MW, MH, 60); x.clip();
+  x.globalAlpha = .08; x.fillStyle = '#fff';
+  x.beginPath(); x.moveTo(MX + MW * .55, MY); x.lineTo(MX + MW * .72, MY); x.lineTo(MX + MW * .3, MY + MH); x.lineTo(MX + MW * .13, MY + MH); x.fill();
+  x.restore(); x.globalAlpha = 1;
+}
+
+function scene(t) {
+  const ci = cutAt(t), [ct, day] = T.cuts[ci];
+  const setback = t >= T.setback[0] && t < T.setback[1];
+  let p = progOfDay(day);
+  wall(setback ? .05 : p);
+  x.save(); rr(MX, MY, MW, MH, 60); x.clip();
+  const z = 1 + .03 * cl((t - ct) / 1.2) + (setback ? .04 * cl((t - ct) / 1.4) : 0);
+  x.translate(W / 2, MY + MH * .55); x.scale(z, z); x.translate(-W / 2, -(MY + MH * .55));
+  room(setback ? .02 : p, MX, MY, MW, MH);
+  // telefon işığı
+  person(p, t, W / 2, 860, 1.32, setback);
+  if (p < .15 || setback) {
+    const g = x.createRadialGradient(W / 2, 1450, 50, W / 2, 1250, 700);
+    g.addColorStop(0, 'rgba(120,170,255,.35)'); g.addColorStop(1, 'rgba(120,170,255,0)');
+    x.fillStyle = g; x.fillRect(MX, MY, MW, MH);
+  }
+  if (setback) { x.fillStyle = 'rgba(120,10,20,.18)'; x.fillRect(MX, MY, MW, MH); }
+  x.restore();
+  glare(); mirrorFrame(setback ? 0 : p);
+  dayPill(day, W / 2, MY + 80, setback);
+  counter(setback ? .05 : p, t, ci, setback);
+  // işıq açarı: hər kəsimin əvvəli qaranlıqdan açılır
+  const gap = ci + 1 < T.cuts.length ? T.cuts[ci + 1][0] - ct : 1;
+  const b = cl((t - ct) / (gap > .3 ? .09 : .04));
+  if (b < 1) { x.fillStyle = `rgba(0,0,0,${(1 - b) * (gap > .3 ? .85 : .5)})`; x.fillRect(0, 0, W, H); }
+  if (setback) pop(t, T.setback[0] + .15, '−5', '#FF5A4E', W / 2 + 300, MY + 300);
+  else if (ct > .5 && day > 1) pop(t, ct + .05, '+1', '#26D67F', W / 2 + 300, MY + 330);
+}
+
+function split(t) {
+  const u = ease(cl((t - T.split) / .45));
+  wall(.7);
+  for (const [side, d] of [[0, 1], [1, 365]]) {
+    const X0 = side ? W / 2 + 10 : MX, w = W / 2 - MX - 10;
+    const p = progOfDay(d);
+    x.save(); rr(X0, MY, w, MH, side ? [0, 60, 60, 0] : [60, 0, 0, 60]); x.clip();
+    room(p, X0, MY, w, MH);
+    person(p, t + side * 2.3, X0 + w / 2, 900, .92, false);
+    if (!side) { const g = x.createRadialGradient(X0 + w / 2, 1400, 40, X0 + w / 2, 1250, 500); g.addColorStop(0, 'rgba(120,170,255,.3)'); g.addColorStop(1, 'rgba(120,170,255,0)'); x.fillStyle = g; x.fillRect(X0, MY, w, MH); }
+    x.restore();
+    dayPill(d, X0 + w / 2, MY + 80, false);
+  }
+  x.fillStyle = '#c9a36a'; x.fillRect(W / 2 - 10, MY, 20, MH);
+  mirrorFrame(1); glare(); counter(1, t, 0, false);
+  if (u < 1) { x.fillStyle = `rgba(255,255,255,${(1 - u) * .9})`; x.fillRect(0, 0, W, H); }
+  if (t >= T.cta) {
+    const a = cl((t - T.cta) / .3); x.globalAlpha = a; x.font = '44px MO'; x.textAlign = 'center'; x.fillStyle = '#0b1220';
+    x.fillText('@constara.app', W / 2, MY + MH + 200); x.globalAlpha = 1;
+  }
+}
+
+window.draw = function (t) {
+  x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1;
+  if (t < T.split) scene(t); else split(t);
+  caption(t);
+};
+Promise.all([document.fonts.load('40px MO'), document.fonts.load('40px IN'), document.fonts.load('40px "Noto Color Emoji"', '📱💧')])
+  .then(() => document.fonts.ready).then(() => { window.draw(0.6); window.READY = true; });
+</script></body></html>

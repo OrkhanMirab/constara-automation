@@ -2,5 +2,9 @@
 
 | Tarix | T## | Hipotez | Dəyişən | Nəticə (24 s) | Qərar |
 |---|---|---|---|---|---|
+| 11-30 20:15 | T01 Güzgü | Yaxın plan tək personaj + üz transformasiyası (Day 1 → 365) bölünmüş ekranın ~1100 tavanını keçir | personaj ölçüsü/emosiya (kiçik fiqur → böyük üz), 17 s (26 əvəzinə), bir personaj | gözlənilir | — |
 
 ## Öyrəndiklərim
+
+- (11-30, başlanğıc) Əsas xətt: son 13 videonun 11-i ~1100 reach-də dayanır (tavan), avg izləmə ~12 s / 26 s, share az, izləyici artmır.
+  Fərziyyə: IG ilk test dəstəsinə göstərir, 2-ci dalğaya keçid üçün tamamlama + göndərmə zəifdir → qısa video + emosional üz + tanınan tip CTA.
