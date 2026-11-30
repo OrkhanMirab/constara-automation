@@ -206,6 +206,9 @@ def build_container(d: Path, post: dict) -> str:
     if typ == "reels":
         params = dict(media_type="REELS", upload_type="resumable", caption=caption,
                       share_to_feed="true" if post.get("share_to_feed", True) else "false")
+        if post.get("trial") or (post.get("content") or {}).get("trial"):
+            # Trial Reels: yalniz izlemeyenlere gosterilir; yaxsi isleyerse IG ozu izleyicilere acir
+            params["trial_params"] = json.dumps({"graduation_strategy": post.get("graduation", "SS_PERFORMANCE")})
         resp = api("POST", f"{IG}/media", **params)
         upload_video(resp, media[0])
         wait_ready(resp["id"], 900)
@@ -435,13 +438,15 @@ def run_plan(budget: int) -> int:
     """Vaxti catmis plan elementlerini paylasir. Paylasilan sayini qaytarir."""
     import plan as planmod
     sch = planmod.load_schedule()
-    pf = ROOT / "plan" / f"{planmod.today(sch).isoformat()}.json"
-    if not pf.exists():
-        print(f"Plan yoxdur: {pf.relative_to(ROOT)}")
+    day = planmod.today(sch).isoformat()
+    pfs = [f for f in (ROOT / "plan" / f"{day}.json", ROOT / "plan" / f"{day}-test.json") if f.exists()]
+    if not pfs:
+        print(f"Plan yoxdur: plan/{day}.json")
         return 0
     late = timedelta(minutes=sch.get("max_late_min", 120))
     done = 0
-    for item_id, typ, slot, content in planmod.items_for(pf, sch):
+    items = sorted((it for f in pfs for it in planmod.items_for(f, sch)), key=lambda x: x[2])
+    for item_id, typ, slot, content in items:
         if (POSTED / item_id).exists() or (FAILED / item_id).exists():
             continue
         if slot > now():
@@ -461,7 +466,8 @@ def run_plan(budget: int) -> int:
             break
         build = ROOT / "_build" / item_id
         post = {"type": typ, "caption": content.get("caption", ""), "slot": slot.isoformat(),
-                "platforms": content.get("platforms") or default_platforms(typ), "content": content}
+                "platforms": content.get("platforms") or (["instagram"] if content.get("trial") else default_platforms(typ)),
+                "content": content}
         try:
             names = render_item(typ, content, build)
             post["media"] = names

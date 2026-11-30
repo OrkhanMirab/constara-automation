@@ -8,6 +8,8 @@ plan/YYYY-MM-DD.json:
   "carousels": [ {karusel mezmunu, "caption": ...}, ... ],   // gen/carousel.py
   "stories":   [ {story mezmunu}, ... ]                       // gen/story.py
 }
+Test xetti (11-30): plan/YYYY-MM-DD-test.json eyni formatda; elementde "trial": true -> IG Trial Reels
+(yalniz izlemeyenlere), ID <tarix>-trial-NN. Arasdirma agenti yazir, gece iscisi toxunmur.
 Her siyahinin i-ci elementi o novun i-ci slotuna dusur (schedule.json). ID: <tarix>-<nov>-NN.
 """
 import json
@@ -61,7 +63,7 @@ def items_for(plan_file: Path, sch):
         free = [s for s in all_slots if not start or s >= start]
         for i, (content, slot) in enumerate(zip(p.get(key, []), free)):
             # diktorlu Reels (video_branch) ayrica ID: kohne kinetik reels-NN ile toqqusmasin
-            pre = "vreel" if content.get("video_branch") else typ
+            pre = "trial" if content.get("trial") else ("vreel" if content.get("video_branch") else typ)
             out.append((f"{p['date']}-{pre}-{i + 1:02d}", typ, slot, content))
     return sorted(out, key=lambda x: x[2])
 

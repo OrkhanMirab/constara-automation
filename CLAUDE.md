@@ -9,10 +9,14 @@ Constara tətbiqinin sosial şəbəkə avtomatlaşdırması. Hazırda **@constar
 - Addımlar: ssenari (qısa) → `python3 video-src/_metafor/onizleme.py <scratch> <out.html>` → SendUserFile display=render → **CAVAB GÖZLƏ**. Fonda da render başlatma.
 - Gecə işçisi: yeni tipin önizləməsini göndərir və o slotu **sübut olunmuş formatla** (bölünmüş ekran) doldurur. Yeni tip yalnız təsdiqdən SONRA növbəti günün planına düşür.
 - «Avtomatik plan bu qaydaya düşmür» istisnası yeni tiplər üçün LƏĞV edilib. İstisna yalnız artıq təsdiqlənmiş formatın (bölünmüş ekran 2D siluet) yeni mövzusudur.
+- **İstisna (istifadəçi 11-30): TEST XƏTTİ** — araşdırma agentinin gündəlik Trial Reels test videosu önizləməsiz birbaşa paylaşılır (yalnız izləməyənlərə göstərilir). Əsas xəttə keçən yeni format yenə bu qaydaya tabedir.
 - Pozuntu (11-16): M22 chat POV önizləməsiz render olundu və plana yazıldı → istifadəçi rədd etdi («ancaq mətn oxuyacaq insanlar», animasiya istəyir). Chat/mətn ekranı tipli videolar RƏDD.
 
 ## 🎯 SƏHİFƏ STRATEGİYASI (istifadəçi 11-19, YENİ — köhnə «hər videoda Constara qrafiki» qaydalarından ÜSTÜN)
 Məqsəd **səhifəni böyütmək**. Videolar Constara reklamı deyil: motivasiya, intizam, finans, bacarıqlar, psixologiya və s. mövzularda **maraqlı ssenari + gözəl animasiya** ilə izləyicini çəkib saxlamaq. +1/−5 qrafik sonluğu məcburi deyil. Constara videosu yalnız istifadəçi xüsusi deyəndə hazırlanır. Ssenari qaydası: `.claude/skills/ssenari/SKILL.md` §6.
+
+## 🔬 TEST XƏTTİ + ARAŞDIRMA AGENTİ (istifadəçi 11-30)
+«~1000 baxışda sükanı saxla, amma sürətli viral üçün yeni format/ssenari yoxla.» Əsas xətt: gündə 2 video (gecə işçisi, dəyişmir). Test xətti: gündə +1 video, **Instagram Trial Reels** (`plan/<tarix>-test.json`, `"trial": true`, yalnız IG, `SS_PERFORMANCE` ilə yaxşı işləsə izləyicilərə açılır). Hər gün 21:41 TR təzə sessiya = araşdırma agenti: öz rəqəmləri + YouTube Shorts outlier-ləri/web araşdırma → sabahkı test videosu → `test-jurnali.md`. Agent **azaddır** (fiqur, rəng, axış, səs, uzunluq — hər şey), yalnız kopyalama yox. Təlimat: `video-src/_alet/arastirma-agenti.md`. Qalib format → istifadəçiyə əsas xəttə keçmə təklifi.
 
 ## 💡 İŞIQLI ÜSLUB (11-18-dən): bölünmüş ekran işıqlı mühərrik = `video-src/_metafor/m26_scene.html` (rəngli personaj `pal`, ağ kartda qrafik); nümunələr M26–M30. M28 «10 səhifə» timelapse (yeni tip) önizləməsi `onizleme/` — istifadəçi təsdiqi gözlənilir.
 
