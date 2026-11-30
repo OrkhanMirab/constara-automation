@@ -18,8 +18,8 @@ Məqsəd **səhifəni böyütmək**. Videolar Constara reklamı deyil: motivasiy
 ## 🔬 TEST XƏTTİ + ARAŞDIRMA AGENTİ (istifadəçi 11-30)
 «~1000 baxışda sükanı saxla, amma sürətli viral üçün yeni format/ssenari yoxla.» Əsas xətt: gündə 2 video (gecə işçisi, dəyişmir). Test xətti: gündə +1 video, **Instagram Trial Reels** (`plan/<tarix>-test.json`, `"trial": true`, yalnız IG, `SS_PERFORMANCE` ilə yaxşı işləsə izləyicilərə açılır). Hər gün 21:41 TR təzə sessiya = araşdırma agenti: öz rəqəmləri + YouTube Shorts outlier-ləri/web araşdırma → sabahkı test videosu → `test-jurnali.md`. Agent **azaddır** (fiqur, rəng, axış, səs, uzunluq — hər şey), yalnız kopyalama yox. Təlimat: `video-src/_alet/arastirma-agenti.md`, trigger `trig_01SJNi1maWFMSyg3XJvLgzDq` (hər firing təzə sessiya). Qalib format → istifadəçiyə əsas xəttə keçmə təklifi.
 
-## ❤️ EMOSİYA (istifadəçi 11-30: «videolarda emosiyalara xüsusi diqqət yetir») — HƏR VİDEODA
-Hər video (əsas və test xətti) emosional qövslə qurulur və əsas anlarda **yaxın plan üz reaksiyası** var (`video-src/_metafor/t02_cu.js`: `face()` + `EXPR` love/tempt/shock/sad/grit/proud), piano/simli emosional musiqi, zərbədə sükut + yavaş çəkiliş. Qayda: ssenari skill-i §5a. Nümunə: T02 «Nərdivan» v2. İstifadəçi hekayə tərzini də istəyir (T02) → hekayə seriyası test xəttində.
+## ❤️ EMOSİYA = HİSSƏ ZƏRBƏ VURAN HEKAYƏ (istifadəçi 11-30) — HƏR VİDEODA
+İstifadəçi: «emosiya deyəndə üz mimikası nəzərdə tutmurdum, hisslərə zərbə vuracaq videolar». Hər video: konkret risk (simvolik əşya — cibdəki üzük), hamıya tanış ağrı (xəyanət, peşmanlıq, vaxt), zərbədə **sükut + əşyanın yaxın planı**, dib → mübarizə → qayıdış, hekayəni yenidən çərçivələyən **son cümlə** («SHE LOOKED UP. / HE DIDN'T LOOK DOWN.»). Qayda: ssenari skill-i §5a. Nümunə: T02 «Nərdivan» v3. Üz kadrları (`t02_cu.js`) yalnız köməkçi. İstifadəçi hekayə tərzini istəyir → hekayə seriyası test xəttində (həftədə ≥1).
 
 ## 💡 İŞIQLI ÜSLUB (11-18-dən): bölünmüş ekran işıqlı mühərrik = `video-src/_metafor/m26_scene.html` (rəngli personaj `pal`, ağ kartda qrafik); nümunələr M26–M30. M28 «10 səhifə» timelapse (yeni tip) önizləməsi `onizleme/` — istifadəçi təsdiqi gözlənilir.
 

@@ -17,28 +17,29 @@ import m33_gitara as M33  # noqa: E402
 from m37_basketbol import noise  # noqa: E402
 
 FPS, DUR = 30, 28.0
-TT = dict(climbEnd=5.0, carIn=4.0, carStop=5.6, honk=[5.8, 6.5], turn=6.3, release=7.6, impact=9.2, carGo=9.5, dark=10.0, zero=10.3,
-          build=12.4, rain0=14.0, crumble=15.4, rain1=17.2, top=20.0, wide=20.5, end=20.5, cta=24.6)
-CAMS = [[0, 8.6, 3.1, 215], [4.0, 8.2, 3.0, 205], [5.6, 5.7, 3.6, 120], [10.3, 5.0, 1.5, 250, 'cut'], [12.4, 0, 0, 230, 'cut']]
+TT = dict(climbEnd=5.0, carIn=4.0, carStop=5.6, honk=[5.8, 6.5], turn=6.3, release=7.6, impact=9.2, carGo=9.5, dark=99, zero=10.6,
+          build=12.4, rain0=14.0, crumble=15.4, rain1=17.2, top=20.0, herUp=20.5, wide=22.4, end=20.5, cta=24.6)
+CAMS = [[0, 8.6, 3.1, 215], [4.0, 8.2, 3.0, 205], [5.6, 5.7, 3.6, 120], [10.6, 5.0, 1.5, 250, 'cut'], [12.4, 0, 0, 230, 'cut']]
 # yaxın plan reaksiyalar (emosiya): [başla, bitir, ifadə, kim]
-CUS = [[1.9, 2.95, 'love', 'boy'], [6.55, 7.35, 'tempt', 'girl'], [7.65, 8.4, 'shock', 'boy'], [10.9, 12.25, 'sad', 'boy'],
-       [16.05, 17.0, 'grit', 'boy'], [22.0, 23.3, 'proud', 'boy']]
+# emosiya = HEKAYƏ (istifadəçi 11-30: «üz mimikası yox, hisslərə zərbə»): üz kadrları çıxdı; tək ara kadr = asfaltda yuvarlanan üzük
+CUS = [[9.3, 10.6, 'ring', '']]
 NST, SW, RISE = 31, .3, .18
 TEXTS = [
     (0.15, 3.0, "SHE HELD THE LADDER.", "gold"),
-    (3.1, 5.6, "HE CLIMBED FOR\nBOTH OF THEM.", "green"),
+    (3.1, 5.6, "HE HAD A RING\nIN HIS POCKET.", "gold"),
     (5.7, 7.55, "THEN SOMEONE HONKED.", "red"),
-    (7.6, 10.0, "SHE LET GO.", "red"),
-    (10.3, 12.3, "DAY 0.\nNO LADDER. NO ONE.", "red"),
+    (7.6, 9.25, "SHE LET GO.", "red"),
+    (10.6, 12.3, "DAY 0.\nNO LADDER. NO ONE.", "red"),
     (12.4, 15.3, "SO HE BUILT STAIRS.", "green"),
     (15.4, 17.1, "DAY 120. THEY CRUMBLED.", "red"),
     (17.2, 20.4, "HE KEPT BUILDING.", "green"),
-    (20.5, 24.5, "BUILD STAIRS.\nNOT LADDERS OTHERS HOLD.", "gold"),
+    (20.5, 22.35, "A YEAR LATER,\nSHE LOOKED UP.", "white"),
+    (22.4, 24.5, "HE DIDN'T LOOK DOWN.", "gold"),
     (24.6, 28.0, "SEND THIS TO SOMEONE\nSTARTING FROM ZERO.", "gold"),
 ]
-VO = [(0.25, "She held the ladder."), (3.2, "He climbed for both of them."), (5.8, "Then someone honked."), (7.8, "She let go."),
-      (10.45, "Day zero. No ladder. No one."), (12.5, "So he built stairs."), (15.5, "Day one twenty. They crumbled."),
-      (17.3, "He kept building."), (20.6, "Build stairs. Not ladders others hold."), (24.7, "Send this to someone starting from zero.")]
+VO = [(0.25, "She held the ladder."), (3.2, "He had a ring in his pocket."), (5.8, "Then someone honked."), (7.8, "She let go."),
+      (10.75, "Day zero. No ladder. No one."), (12.5, "So he built stairs."), (15.5, "Day one twenty. They crumbled."),
+      (17.3, "He kept building."), (20.6, "A year later, she looked up."), (22.55, "He didn't look down."), (24.7, "Send this to someone starting from zero.")]
 DAYS = [[TT['build'], 1], [TT['crumble'], 120], [TT['top'], 365]]
 TL = dict(fps=FPS, dur=DUR, times=TT, cams=CAMS, cus=CUS, texts=TEXTS, days=DAYS, crumbleStep=21, stride=1.4)
 
@@ -98,7 +99,7 @@ def audio(path):
     fx.add(TT['release'] + .1, S.whoosh(.9, .7)); fx.add(TT['impact'], S.boom(.55))
     for j in range(6): fx.add(TT['impact'] + .02 + j * .07, clank(.8 - j * .1, 40 + j), pan=-.2)
     fx.add(TT['carGo'], engine(1.6, 1.0, 60, 140), pan=-.6)
-    for j in range(3): fx.add(TT['zero'] + .3 + j * .85, S.heartbeat(.5))
+    for j in range(2): fx.add(TT['zero'] + .3 + j * .85, S.heartbeat(.45))
     # kərpiclər
     last = 0; t = TT['build']
     while t < TT['top']:
@@ -122,7 +123,16 @@ def audio(path):
     mus.add(5.7, S.pad('Am', 2.0, cut=380, v=.2, att=.5)); mus.add(5.7, S.piano(S.hz('A1'), 2.5, .6))
     for j in range(3): fx.add(5.9 + j * .55, S.heartbeat(.35 + .1 * j))
     mus.add(7.65, S.piano(S.hz('E5'), 3.0, .8)); mus.add(7.65, S.rev_swell(.6, .5))
-    for t0, nm in [(10.5, 'A4'), (11.1, 'G4'), (11.7, 'E4'), (12.15, 'C4')]:
+    # üzük: cingilti, yuvarlanma, fırlanıb yatma (sükut)
+    def tink(v, f):
+        n = int(.35 * S.SR); x = np.arange(n) / S.SR
+        return ((np.sin(2 * np.pi * f * x) + .5 * np.sin(2 * np.pi * f * 2.7 * x)) * np.exp(-x * 14) * v * .09).astype(np.float32)
+    fx.add(9.32, tink(1, 3100)); fx.add(9.5, tink(.6, 3300))
+    n = int(.8 * S.SR); x = np.arange(n) / S.SR; fx.add(9.4, (S.bp(noise(n, 21), 2500, 8000) * (1 - x / .8) * .03).astype(np.float32))
+    tt = 10.0; gap = .14
+    while gap > .018 and tt < 10.55: fx.add(tt, tink(.45, 3000)); tt += gap; gap *= .78
+    mus.add(9.3, S.piano(S.hz('E5'), 3.5, .55))
+    for t0, nm in [(10.9, 'A4'), (11.5, 'G4'), (12.0, 'E4'), (12.35, 'C4')]:
         mus.add(t0, S.piano(S.hz(nm), 2.4, .6))
     mus.add(10.4, S.pad('Am', 2.0, cut=350, v=.14, att=.6))
     for k, ch in enumerate(['Am', 'F', 'C', 'G', 'Am', 'F']):
@@ -130,16 +140,16 @@ def audio(path):
         if TT['crumble'] - .05 < t0 < TT['crumble'] + .7: continue
         arp(t0, ch, 1.35, .35 + .03 * k, step=.225)
     t0 = TT['build'] + 1.35
-    while t0 < TT['wide'] - .3:
+    while t0 < TT['herUp'] - .2:
         if not (TT['crumble'] < t0 < TT['crumble'] + .7): mus.add(t0, S.kick(.16 + .12 * (t0 - TT['build']) / 8))
         t0 += .45
-    mus.add(TT['wide'] - 1.2, S.riser(1.2, .5)); mus.add(TT['wide'], S.shimmer('C', 3.0, 1.0)); fx.add(TT['wide'], S.whoosh(.8, .7))
+    mus.add(TT['herUp'], S.pad('Am', 1.9, cut=500, v=.2, att=.3)); mus.add(TT['herUp'], S.piano(S.hz('A2'), 2.0, .6)); mus.add(TT['herUp'] + .9, S.piano(S.hz('E4'), 1.5, .45))
+    mus.add(TT['wide'] - 1.0, S.riser(1.0, .45)); mus.add(TT['wide'], S.shimmer('C', 3.0, 1.0)); fx.add(TT['wide'], S.whoosh(.8, .7))
     for k, ch in enumerate(['C', 'G', 'Am', 'F', 'C', 'G']):
         t0 = TT['wide'] + k * 1.25
         mus.add(t0, S.strings(ch, 1.45, v=.38 + .05 * k, att=.25)); mus.add(t0, S.sub(ch, 1.3, v=.28)); mus.add(t0, S.kick(.28))
     for j, nm in enumerate(['E5', 'D5', 'C5', 'G4', 'E5', 'G5', 'C6']):
         mus.add(TT['wide'] + .1 + j * .62, S.piano(S.hz(nm), 2.0, .55))
-    mus.add(22.0, S.shimmer('C', 2.5, .9))
     m = S.apply_reverb(mus.x, S.reverb_ir(2.0), .22)[:N]; f = S.apply_reverb(fx.x, S.reverb_ir(.7, 6000, 5), .12)[:N]
     vo = M33.voice_track(N)
     out = S.mix(vo, m, f, duck_db=8.0)[:N] if vo is not None else (m * .6 + f * .9)[:N]

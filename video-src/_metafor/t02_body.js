@@ -17,7 +17,8 @@ function dayAt(t) { const D = T.days; let d = D[0][1]; for (let i = 0; i < D.len
 // ---------- kamera ----------
 function cam(cx, cy, s) { C = { cx, cy, s, ox: 0, oy: 0, w: W, h: H }; }
 function camAt(t) {
-  if (t >= TT.build && t < TT.wide) { const n = Math.min(NST, stepsAt(t)), x = Math.max(-.45, (n - 1.15) * SW), k = eio(seg(t, TT.top, TT.wide)); return cam(lerp(x + .5, WALLX + .6, k), n * RISE + 1.1 + .2 * k, 230); }
+  if (t >= TT.herUp && t < TT.wide) { const u = eio(seg(t, TT.herUp + .2, TT.wide - .1)); return cam(lerp(.4, 1.4, u), lerp(1.5, 4.6, u), lerp(240, 175, u)); }
+  if (t >= TT.build && t < TT.herUp) { const n = Math.min(NST, stepsAt(t)), x = Math.max(-.45, (n - 1.15) * SW), k = eio(seg(t, TT.top, TT.herUp)); return cam(lerp(x + .5, WALLX + .6, k), n * RISE + 1.1 + .2 * k, 230); }
   if (t >= TT.wide) { const u = eio(seg(t, TT.wide, TT.wide + 1.4)); return cam(lerp(WALLX + .6, 5.4, u), lerp(ROOF + 1.3, 5.6, u), Math.exp(lerp(Math.log(230), Math.log(92), u))); }
   const K = T.cams; let a = K[0];
   for (let i = 0; i < K.length - 1; i++) if (t >= K[i][0]) a = K[i];
@@ -171,19 +172,29 @@ function sceneLadder(t) {
   const ax = sx(LB[0]), ay = sy(0);
   X.save(); X.translate(ax, ay); X.rotate(a + shake - A0); X.translate(-ax, -ay);
   ladder(A0);
-  if (t < TT.impact) person(X, boyOnLadder(Math.min(t, TT.release)), PERSON_O_BOY);
+  if (t < TT.impact) { const JB = boyOnLadder(Math.min(t, TT.release)); person(X, JB, PERSON_O_BOY);
+    const gl = bump(t, 3.6, .35) + bump(t, 4.6, .3) * .8; if (gl > .05) sparkle(sx(JB.hip[0] + .1), sy(JB.hip[1] + .02), gl); }
   X.restore();
   if (t >= TT.impact) { // yerə düşmüş
     const lx = pt(T.climb(TT.release) + .9, -1.52)[0]; const p = { hip: [lx, .13], lean: -1.5, head: -.2, fN: [lx + .92, .09, 0], fF: [lx + .85, .1, 0], hN: [.05, -.35], hF: [-.1, -.3] }; person(X, solve(p), PERSON_O_BOY);
   }
 }
 
+function sparkle(x0, y0, a) {
+  X.save(); X.globalAlpha = clamp(a); X.translate(x0, y0); X.fillStyle = '#FFE38A';
+  for (let k = 0; k < 4; k++) { X.rotate(Math.PI / 4); X.beginPath(); X.ellipse(0, 0, 26 * a, 4, 0, 0, 7); X.fill(); }
+  X.beginPath(); X.arc(0, 0, 7, 0, 7); X.fillStyle = '#fff'; X.fill(); X.restore();
+}
+function ringFlat(x, y, k) { X.save(); X.strokeStyle = '#F2C14E'; X.lineWidth = Math.max(2, C.s * .018 * k); X.beginPath(); X.ellipse(sx(x), sy(y), C.s * .06 * k, C.s * .02 * k, 0, 0, 7); X.stroke(); X.restore(); }
 function sceneZero(t) {   // DAY 0: yerdə oturur, nərdivan yanında
   GY = 0; building(t);
   X.save(); const ax = sx(LB[0]), ay = sy(0); X.translate(ax, ay); X.rotate(-1.52 - A0); X.translate(-ax, -ay); ladder(A0); X.restore();
   const lx = pt(T.climb(TT.release) + .9, -1.52)[0] + .2, up = eio(seg(t, TT.zero + .6, TT.zero + 1.6));
-  const p = { hip: [lx, lerp(.14, .2, up)], lean: lerp(-1.3, .4, up), head: lerp(0, -.35, up), fN: [lx + .75, .09, 0], fF: [lx + .68, .1, 0], hN: [.35, -.25], hF: [.3, -.3] };
-  person(X, solve(p), PERSON_O_BOY);
+  const reach = bump(t, TT.zero + 1.55, .35), got = t > TT.zero + 1.6, rx = lx + .95;
+  const p = { hip: [lx, lerp(.14, .2, up)], lean: lerp(-1.3, .4, up) + .35 * reach, head: lerp(0, -.35, up) - .2 * reach, fN: [lx + .75, .09, 0], fF: [lx + .68, .1, 0], hN: got ? [.2, -.32] : [.35 + .3 * reach, -.25 - .35 * reach], hF: [.3, -.3] };
+  const J = solve(p); person(X, J, PERSON_O_BOY);
+  if (!got) { ringFlat(rx, .01, 1); sparkle(sx(rx), sy(.03), .4 + .3 * Math.sin(t * 6)); }
+  else { const w = J.aN.wr; sparkle(sx(w[0] + .04), sy(w[1]), .35 + .25 * Math.sin(t * 5)); }
 }
 
 function stepsAt(t) {
@@ -200,6 +211,7 @@ function sceneBuild(t) {
     const place = .5 + .5 * Math.sin(t * 9); if (tired < .3) { p.hN = [.45, -.1 - .3 * place]; } J = solve(p); }
   else { GY = ROOF; const xw = lerp((NST - 1.15) * SW, WALLX + .9, eio(seg(t, TT.top, TT.top + 1.2))); const p = walkPose(xw, seg(t, TT.top, TT.top + 1.2) < 1 ? 1 : 0, false);
     if (t > TT.top + 1.4) { const k = eio(seg(t, TT.top + 1.4, TT.top + 2.2)); p.hN = [.15 + .1 * k, -.5 + .95 * k]; p.hF = [.05, -.5 + .9 * k]; p.head = -.03 + .15 * k; } J = solve(p); }
+  if (t >= TT.herUp) { const gy0 = GY; GY = 0; const pg = walkPose(-.7, 0, false); pg.head = -.5; pg.lean = -.06; pg.hN = [.05, -.55]; pg.hF = [-.02, -.55]; person(X, solve(pg), PERSON_O_GIRL); GY = gy0; }
   person(X, J, PERSON_O_BOY);
   return J;
 }

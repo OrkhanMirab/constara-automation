@@ -40,12 +40,15 @@ Biri «xeyr»-dirsə — sadələşdir, yenidən yaz.
 2. **Fasiləsiz kamera / «bir çəkiliş»** (M23, sınaqda).
 Yeni quruluş yalnız həftədə 1 dəfə və yalnız önizləmə + istifadəçi təsdiqi ilə.
 
-## 5a. EMOSİYA (istifadəçi 11-30: «videolarda emosiyalara xüsusi diqqət yetir») — HƏR VİDEODA MƏCBURİ
-- Hər ssenaridə **emosional qövs** yazılır: başlanğıc hiss → zərbə/itki → aşağı nöqtə → qərar → zəfər/rahatlıq. Kartda hər səhnənin hissini bir sözlə qeyd et.
-- **Üz görünməlidir:** əsas anlarda (sevgi, şok, itki, qərar, qürur) YAXIN PLAN reaksiya kadrı (0,7–1,3 s) — `video-src/_metafor/t02_cu.js` (`face()` + `EXPR`: love/tempt/shock/sad/grit/proud). Uzaq kiçik fiqur emosiya ötürmür.
-- Səs hissi daşıyır: piano/simli motiv (isti → kədərli Am → zəfər C), zərbə anında sükut + tək not, ürək döyüntüsü, yavaş çəkiliş.
-- Detallar: göz yaşı, tər, qızartı, ürəklər, işığın rəngi (soyuq/mavi = itki, qızılı = zəfər), kamera itələmə/silkələnmə.
-- Mətn hissi adlandırmır, göstərir («SHE LET GO.», «sad» YOX).
+## 5a. EMOSİYA = HİSSƏ ZƏRBƏ VURAN HEKAYƏ (istifadəçi 11-30) — HƏR VİDEODA MƏCBURİ
+İstifadəçi: «emosiya deyəndə üz mimikası nəzərdə tutmurdum — hisslərə zərbə vuracaq videolar». Üz ifadəsi köməkçi alətdir, MƏQSƏD DEYİL.
+- **Risk (stake):** izləyici nəyin itirildiyini bilməlidir — konkret, simvolik bir ƏŞYA və ya məqsəd (cibdəki üzük, valideynin köhnə saatı, uşağın rəsmi, birlikdə alınan ev). Abstrakt «arzu» zəifdir.
+- **Hamıya tanış ağrı:** xəyanət, tərk edilmək, peşmanlıq, vaxtın keçməsi, valideynin qocalması, «sonra edərəm» deyib gec qalmaq, tək qalmaq.
+- **Sükut anı:** zərbədə musiqi kəsilir, tək səs (üzük cingiltisi, tək piano notu), yavaş çəkiliş, əşyanın yaxın planı. Ən güclü an ən səssiz andır.
+- **Qövs:** hədəf → itki → dib (Day 0) → mübarizə (ən azı 1 geri düşmə) → qayıdış → **son cümlə**.
+- **Son cümlə hekayəni yenidən çərçivələyir** və göndərmə səbəbidir: «SHE LOOKED UP. / HE DIDN'T LOOK DOWN.» Mesaj qısa, sərt, yaddaqalan; vəz/nəsihət yox.
+- Ekran mətni hissi adlandırmır, faktı deyir («SHE LET GO.»), hissi izləyici özü yaşayır.
+- Nümunə: T02 «Nərdivan» v3 (üzük, yuvarlanan üzük ara kadrı, «she looked up»). `t02_cu.js`-dəki üz kadrları yalnız lazım olsa, ehtiyatla.
 
 ## 6. Səhifə strategiyası (istifadəçi 11-19) və Constara bağı
 - **Məqsəd = səhifəni böyütmək.** Mövzular geniş: motivasiya, intizam, finans, bacarıqlar, psixologiya, məhsuldarlıq, münasibətlər, sağlamlıq. Video izləyicini **maraqlı ssenari** ilə saxlamalıdır (sirr/sual → gözlənilməz dönüş → «aha» anı), Constara reklamı deyil.

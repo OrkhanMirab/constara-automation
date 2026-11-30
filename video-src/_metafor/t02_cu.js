@@ -64,9 +64,26 @@ function cuBg(kind, t, t0) {
   if (kind === 'sad' || kind === 'grit') { X.strokeStyle = 'rgba(200,220,245,.35)'; X.lineWidth = 3; for (let i = 0; i < 90; i++) { const x0 = (R(i) * W + t * 100) % W, y0 = (R(i + 50) * H + t * 2400) % H; X.beginPath(); X.moveTo(x0, y0); X.lineTo(x0 - 12, y0 + 55); X.stroke(); } }
   if (kind === 'proud') { const g2 = X.createRadialGradient(W * .85, 380, 0, W * .85, 380, 900); g2.addColorStop(0, 'rgba(255,245,200,.9)'); g2.addColorStop(1, 'rgba(255,220,150,0)'); X.fillStyle = g2; X.fillRect(0, 0, W, H); }
 }
+function ringCU(t, a, b) {
+  X.setTransform(1, 0, 0, 1, 0, 0);
+  const g = X.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#6B6F76'); g.addColorStop(1, '#3E4148'); X.fillStyle = g; X.fillRect(0, 0, W, H);
+  for (let i = 0; i < 900; i++) { X.fillStyle = `rgba(${R(i) > .5 ? '255,255,255' : '0,0,0'},${.05 + .08 * R(i + 1)})`; X.fillRect(R(i + 2) * W, R(i + 3) * H, 3 + 4 * R(i + 4), 3 + 4 * R(i + 5)); }
+  const u = clamp((t - a) / (b - a - .25)), roll = eout(clamp(u / .55)), wob = clamp((u - .55) / .45);
+  const cx = lerp(-120, W * .52, roll), cy = 1180, ang = roll * 9;
+  const aspect = wob <= 0 ? 1 : lerp(1, .3, eout(wob)) + .12 * Math.sin(wob * 40) * (1 - wob) * (wob > 0 ? 1 : 0), tilt = Math.sin(wob * 36) * .5 * (1 - wob);
+  X.save(); X.translate(cx, cy + (1 - aspect) * 60); X.rotate(wob > 0 ? tilt : 0);
+  X.fillStyle = 'rgba(0,0,0,.35)'; X.beginPath(); X.ellipse(10, 170 * aspect + 20, 170, 26, 0, 0, 7); X.fill();
+  X.rotate(wob > 0 ? 0 : ang * 0); X.lineWidth = 42; X.strokeStyle = '#D9A93A'; X.beginPath(); X.ellipse(0, 0, 170, 170 * aspect, 0, 0, 7); X.stroke();
+  X.lineWidth = 14; X.strokeStyle = '#FFE7A1'; X.beginPath(); X.ellipse(0, 0, 170, 170 * aspect, 0, Math.PI * 1.1 + ang, Math.PI * 1.55 + ang); X.stroke();
+  X.translate(0, -170 * aspect - 20); X.fillStyle = '#EAF6FF'; X.beginPath(); X.moveTo(0, -40); X.lineTo(34, 0); X.lineTo(0, 22); X.lineTo(-34, 0); X.closePath(); X.fill();
+  X.fillStyle = '#ffffff'; X.globalAlpha = .7; X.beginPath(); X.moveTo(0, -40); X.lineTo(14, -2); X.lineTo(-10, -4); X.fill(); X.globalAlpha = 1; X.restore();
+  const vg = X.createRadialGradient(W / 2, 1180, 300, W / 2, 1180, 1200); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.7)'); X.fillStyle = vg; X.fillRect(0, 0, W, H);
+  return true;
+}
 function closeup(t) {
   for (const [a, b, kind, who] of T.cus) {
     if (t < a || t >= b) continue;
+    if (kind === 'ring') return ringCU(t, a, b);
     const P = who === 'girl' ? { ...PAL_GIRL, long: true, lip: '#C2445E', brow: '#4a2a1a', iris: '#3d6b4a' } : PAL_BOY;
     let E = EXPR[kind];
     if (kind === 'tempt') { const u = eio(seg(t, a, a + .4)); E = { ...EXPR.love, lx: lerp(.3, -1.1, u), ly: lerp(.5, 0, u), smile: lerp(.75, .35, u), smirk: u }; }
