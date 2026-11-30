@@ -47,6 +47,7 @@ Sərhədlər: başqasının videosunu, səhnəsini, mətnini, personajını, mus
 - `reels/<sabah>-test` budağına push (`video-src/_alet/reels.py` push_branch məntiqi), sonra `plan/<sabah>-test.json`:
   `{"date": "<sabah>", "reels": [{"trial": true, "video_branch": "reels/<sabah>-test", "video": "t.mp4", "title": "T## <AD>", "caption": "..."}], "reels_times": ["HH:MM"]}`
   Saat əsas xəttin saatlarından ≥90 dəq aralı (gecə işçisi əsas saatları gecə yazır → `reels_times`-ə bax, yoxdursa 12:00/21:30 arası seç).
+  **`plan/<sabah>-test.json` artıq varsa (istifadəçi/ana sessiya qoyub) — ÜSTÜNƏ YAZMA**, öz videonu növbəti boş günə (`<sabah+1>-test.json`) yaz.
   `python3 plan.py plan/<sabah>-test.json` ilə yoxla, `git push origin HEAD:main`.
 
 ### 4. Yaddaş və hesabat
