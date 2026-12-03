@@ -1,0 +1,26 @@
+{
+ "date": "2026-12-04",
+ "reels": [
+  {
+   "video_branch": "reels/2026-12-04",
+   "video": "m53.mp4",
+   "title": "M53 STOLUSTU TENNIS",
+   "yt_title": "Grandpa never lost. Not once. Until… #Shorts",
+   "caption": "Grandpa never lost a game. Not once since 1971. 🏓\n\nTwo grandsons. One practices every day against a folded table. One buys another paddle. Day 30, missed again. Next day, he practices again. A year later: 11-9. Grandpa lost. He'd waited years for that.\n\nListen to the rally speed up.\n\nSend this to someone who buys gear first.\n\n#pingpong #tabletennis #grandpa #practice #discipline"
+  },
+  {
+   "video_branch": "reels/2026-12-04",
+   "video": "m54.mp4",
+   "title": "M54 IP ATLAMA",
+   "yt_title": "Mom could skip 100. Her daughter tripped at 3. #Shorts",
+   "caption": "Mom could skip 100 without a trip. 🪢\n\nTwo daughters. One skips every morning. One saves workout videos. Day 30, tripped again. Next morning, she skips again. A year later: 100. Mom counted every one.\n\nWatch the rope.\n\nSend this to someone who saves workouts.\n\n#jumprope #mom #practice #discipline #motivation"
+  }
+ ],
+ "carousels": [],
+ "stories": [],
+ "reels_times": [
+  "08:00",
+  "13:00"
+ ],
+ "_qeyd": "12-04 gece iscisi: paylas.yml cron boslugu duzelmeyib -> yene gece push-run (08:00) + ~2 saat sonra ikinci push (13:00). EMOSIYA hekayesi her ikisinde, suretli foley ritmi."
+}
