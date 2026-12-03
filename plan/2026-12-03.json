@@ -22,5 +22,5 @@
   "08:00",
   "13:00"
  ],
- "_qeyd": "12-03 gece iscisi: 16:30 slotu 2 gun cron boslugunda qaldi (M50 12-01, M51 12-02) -> slotlar push-run penceresine: 08:00 M51 Beysbol, 13:00 M52 Boulinq. ~2 saat sonra bu fayla ikinci push (ikinci run novbeye)."
+ "_qeyd": "12-03 gece iscisi: 16:30 slotu 2 gun cron boslugunda qaldi (M50 12-01, M51 12-02) -> slotlar push-run penceresine: 08:00 M51 Beysbol, 13:00 M52 Boulinq. ~2 saat sonra bu fayla ikinci push (ikinci run novbeye). | 2-ci push (~01:45 UTC): 13:00 slotu ucun ikinci run novbeye."
 }
