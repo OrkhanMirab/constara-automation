@@ -35,6 +35,7 @@ Gündəlik plan (`gun-plani.md`) bu faylın **«Aktiv qaydalar»** bölməsinə 
    **12-02:** baza mediana ~930-a qalxdı (partlayış normaldır). M49 IG təkrarı (yenidən kodlanmış) 🚀 → IG təkrarları 3/3. M48 24 s-də ~0.9× yeni baza. M50 cron boşluğuna görə getmədi → 12-02 13:00. Hədəf indi ~1100 tavanını keçmək.
    **12-03 (n=1):** M50 Skeyt — ilk EMOSİYA hekayəsi (1999 skeyti, sükut kadrı, «his son was watching») partladı və **avg 13.3 s** (M48/M49 ~10–12 s). Hekayə elementi avg izləməni qaldırır → hər videoda simvolik əşya + sükut + son cümlə (CLAUDE.md ❤️).
    **12-04 (n=2):** M51 Beysbol (08:00) EMOSİYA ilə yenə 🚀 + avg ~14 s (M50 ilə 2/2). M52 Boulinq reach normal, avg aşağı (~9 s erkən) — zərbələr arası 2 s, yuvarlanma yavaş → **ritm qaydası: ilk zərbə ≤1 s, zərbələr arası ≤1 s.** Tavan ~1100 reach, izləyici 79-da.
+   **12-05 (n=4):** M53 Stolüstü tennis (08:00) avg **~14.4 s** (baba + 1971 raketkası — EMOSİYA 3/3 avg-də yüksək). M54 İp atlama (13:00) avg ~10.7 s, share 4 — sürətli ritm yetmədi: **kiçik hərəkət obyekti (nazik ip) oxunmur → obyekt böyük/kontrastlı olsun**. 08:00 slotu avg izləmədə 13:00-dan güclüdür (13.8/14.4 vs 9.5/10.7) → güclü hekayə 08:00-a. «Yaşlı ailə üzvü rekordu» sonluğunu ardıcıl təkrarlama — çərçivəni dəyiş (vəd, toy, vaxt).
    Qayda: gündəlik 2 Reels-in hər ikisi bu quruluşda, **hər dəfə yeni mövzu və yeni vizual dünya** (göl, dağ olub). ~26 s, diktorlu.
 8. **Qısa 11 s loop dayandırıldı** (11-16, n=2: M15, M07 — avg izləmə ən aşağı qrupda, reach baza). Qayıtmaq yalnız istifadəçi istəsə.
 
@@ -49,9 +50,9 @@ Gündəlik plan (`gun-plani.md`) bu faylın **«Aktiv qaydalar»** bölməsinə 
 ## Saat sınağı (TR, reels; n = paylaşılan Reels sayı; qeyd = ~24 s reach medianı nisbəti bazaya, xam rəqəm yox)
 | saat | n (11-16-a qədər) | qeyd |
 |---|---|---|
-| 08:00–10:30 | 6 | 12-03 08:00 M51: 🚀 (avg ~14 s); 08:00 = 2/3 partlayış (M33, M36 ✓; 11-24 M38 baza) → saat əsas faktor deyil; 09:00/10:00 baza; 11-17 09:00 M25: reach baza, avg izləmə yaxşı; 11-19 10:00 M29: baza |
+| 08:00–10:30 | 7 | 12-04 08:00 M53: reach baza, avg ~14.4 s (ən yüksək); 12-03 08:00 M51: 🚀 (avg ~14 s); 08:00 = 2/3 partlayış (M33, M36 ✓; 11-24 M38 baza) → saat əsas faktor deyil; 09:00/10:00 baza; 11-17 09:00 M25: reach baza, avg izləmə yaxşı; 11-19 10:00 M29: baza |
 | 11:00–12:30 | 5 | 11-21 12:00 M34: baza; baza / aşağı (11-16 M23 11:25: baza); 11-18 11:00 M26: erkən ~1.2× |
-| 13:00 | 9 | 11-30 M48: ~2.7× (yarı); 11-29 M46: 🚀 (6/7); 11-16 M20 IG xəta → ölçülmədi; 11-22 M35: baza; 11-25 M40: 🚀; 11-26 M39 IG təkrarı: 🚀; 11-27 M42: 🚀; 11-28 M44: 🚀 → ən yaxşı saat (5/6) |
+| 13:00 | 10 | 12-04 M54: baza, avg ~10.7 s; 12-03 M52: baza, avg ~9.5 s; 11-30 M48: ~2.7× (yarı); 11-29 M46: 🚀 (6/7); 11-16 M20 IG xəta → ölçülmədi; 11-22 M35: baza; 11-25 M40: 🚀; 11-26 M39 IG təkrarı: 🚀; 11-27 M42: 🚀; 11-28 M44: 🚀 → ən yaxşı saat (5/6) |
 | 14:00–15:30 | 9 | baza; 11-17 15:00 M20 IG təkrar ~2× (format?) |
 | 16:00–16:30 | 5 | 11-29 M47 16:32: 🚀; 11-28 M45 (16:57, cron boşluğu): erkən zəif; 11-27 M43: 🚀 erkən; 11-16 M21: baza (erkən); 11-22 M36 cron boşluğu → paylaşılmadı; 11-23 M37 IG xəta → 11-24 16:30 IG təkrarı 🚀 PARTLADI (avg izləmə rekord) |
 | 17:00–18:30 | 6 | baza (+ M14 partlayışı); 11-18 17:30 M27: erkən ~1.1× |
@@ -79,6 +80,7 @@ M21 «Zəngli saat» 11-16 16:30-da M22-nin yerinə getdi.
 sugar, drinking, caffeine, gambling, smoking, junk food, scroll (11-11 vəziyyəti); weed (11-12: bazada + FB yükləməsi uğursuz — **narkotik mövzuları YOX**).
 
 ## Sınaqda / təkliflər (istifadəçi təsdiqi lazım)
+- **Slow-motion həlledici zərbə + addım halqası (12-05, M55/M56):** M55 Badminton: final smash 0.25× (1.2 s, qızılı uzun iz, vinyet, ürək döyüntüsü, musiqi susur) → hədəfin ortası. M56 Rəqs: box-step ritmi, hər addımda yerdə qızılı halqa, asılqan-partnyor, finalda iki fiqurlu yavaş rəqs (gəlinlik). Yoxla: slow-mo avg izləməyə təsir edirmi.
 - **Sürətli foley ritmi (12-04, M53/M54):** stolüstü tennis pok-tik (4 səs/dövrə, 0.6 s) və ip atlama tsk (0.44 s) — avg izləmə M52 (yavaş ritm) ilə müqayisə. Yan görünüşdə tam dairəvi ip + motion blur xəyalları, top izi.
 - **Hit-stop + siyahı kartı (12-02, M51):** zərbə anında 0.1 s donma + ulduz flaşı; sonda qrafik yerinə hekayənin əşyası (yeni siyahı, adı 1-ci). Avg izləmə və share ilə yoxla. Yeni kodlama standartı: `-level 4.1 -ar 48000` (ProcessingFailedError-a qarşı).
 - **«Ox kamerası» + tor fizikası + slow-mo (11-30, M48/M49):** kəsimdə obyekt dərinlikdən yaxınlaşır (sürət xətləri, impact shake); M49-da tor radial əyilir, yaxın planda zaman yavaşlayır. M44 kəsimi avg-ı qaldırmışdı (13.7) → bu, kəsimin güclü versiyasıdır; avg ilə yoxla.
