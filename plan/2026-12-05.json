@@ -22,5 +22,5 @@
     "08:00",
     "13:00"
   ],
-  "_qeyd": "12-05 gece iscisi: paylas.yml cron boslugu duzelmeyib -> gece push-run (08:00) + ~2 saat sonra ikinci push (13:00). Guclu hekaye (M56 toy) 08:00-a (analiz: 08:00 avg izleme yuksek). Yenilik: slow-mo smash (M55), addim halqasi (M56)."
+  "_qeyd": "12-05 gece iscisi: paylas.yml cron boslugu duzelmeyib -> gece push-run (08:00) + ~2 saat sonra ikinci push (13:00). Guclu hekaye (M56 toy) 08:00-a (analiz: 08:00 avg izleme yuksek). Yenilik: slow-mo smash (M55), addim halqasi (M56). 2-ci push (~01:05 UTC): 13:00 slotunu örtən run növbəsi."
 }
