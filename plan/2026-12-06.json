@@ -22,5 +22,5 @@
     "08:00",
     "13:00"
   ],
-  "_qeyd": "12-06 gece iscisi: analiz 12-06 (M56/M55 avg ~14 s, EMOSİYA standart). Idmandan kenar iki yeni dunya: M57 Park (08:00), M58 Mektub (13:00). Yenilik: maşın + gece parallaksi; 3D kart cevirme. paylas.yml cron boslugu -> gece push + ~75 deq sonra ikinci push."
+  "_qeyd": "12-06 gece iscisi: analiz 12-06 (M56/M55 avg ~14 s, EMOSİYA standart). Idmandan kenar iki yeni dunya: M57 Park (08:00), M58 Mektub (13:00). Yenilik: maşın + gece parallaksi; 3D kart cevirme. paylas.yml cron boslugu -> gece push + ~75 deq sonra ikinci push. 2-ci push (~00:47 UTC): 13:00 slotunu örtən run növbəsi."
 }
