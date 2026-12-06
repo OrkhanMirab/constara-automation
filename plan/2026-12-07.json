@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-07",
+  "reels": [
+    {
+      "video_branch": "reels/2026-12-07",
+      "video": "m59.mp4",
+      "title": "M59 YEMEK",
+      "yt_title": "Mom works nights. He learned one meal a night. #Shorts",
+      "caption": "Mom works night shifts. 🍳\n\nOne kid learns one meal a night. One says \"Cereal is fine.\" Day 30, burnt again. Next night, he cooks again. A year later: midnight, Mom came home. Dinner was still warm.\n\nWatch the shoes.\n\nSend this to someone whose mom works nights.\n\n#cooking #mom #nightshift #family #discipline"
+    },
+    {
+      "video_branch": "reels/2026-12-07",
+      "video": "m60.mp4",
+      "title": "M60 ADDIM",
+      "yt_title": "Two grandpas. Same stroke. One walked 10 more steps a day. #Shorts",
+      "caption": "Two grandpas. Same stroke. 🚶\n\nOne walks 10 more steps every day. One says \"Too late for me.\" Day 30, his legs gave out again. Next day, 10 more steps. A year later, first day of school: he walked her to the gate.\n\nWatch the drawing.\n\nSend this to someone who says \"too late.\"\n\n#grandpa #recovery #neverstop #family #discipline"
+    }
+  ],
+  "carousels": [],
+  "stories": [],
+  "reels_times": [
+    "08:00",
+    "13:00"
+  ],
+  "_qeyd": "12-07 gece iscisi: analiz 12-07 (M58 Mektub avg 16.2 s — isti aile sonlugu en guclu). Iki yeni aile dunyasi: M59 Sam yemeyi (08:00), M60 Addim (13:00, guclu hekaye). Yenilik: buxar/tustu + blin cevirme; mesafe lenti + GOAL. paylas.yml cron boslugu -> gece push + ~75 deq sonra ikinci push."
+}
