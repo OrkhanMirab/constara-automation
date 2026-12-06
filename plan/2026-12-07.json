@@ -22,5 +22,5 @@
     "08:00",
     "13:00"
   ],
-  "_qeyd": "12-07 gece iscisi: analiz 12-07 (M58 Mektub avg 16.2 s — isti aile sonlugu en guclu). Iki yeni aile dunyasi: M59 Sam yemeyi (08:00), M60 Addim (13:00, guclu hekaye). Yenilik: buxar/tustu + blin cevirme; mesafe lenti + GOAL. paylas.yml cron boslugu -> gece push + ~75 deq sonra ikinci push."
+  "_qeyd": "12-07 gece iscisi: analiz 12-07 (M58 Mektub avg 16.2 s — isti aile sonlugu en guclu). Iki yeni aile dunyasi: M59 Sam yemeyi (08:00), M60 Addim (13:00, guclu hekaye). Yenilik: buxar/tustu + blin cevirme; mesafe lenti + GOAL. paylas.yml cron boslugu -> gece push + ~75 deq sonra ikinci push. 2-ci push (~23:55 UTC): 13:00 slotunu örtən run növbəsi (1-ci run dərhal başladı)."
 }
