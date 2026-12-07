@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-08",
+  "reels": [
+    {
+      "video_branch": "reels/2026-12-08",
+      "video": "m61.mp4",
+      "title": "M61 HORUK",
+      "yt_title": "Two dads raising girls alone. One learned to braid. #Shorts",
+      "caption": "Two dads. Both raising girls alone. 🎀\n\nOne learns to braid every night, on a doll head. One says \"A ponytail is fine.\" Day 30, tangled again. Next night, he braids again. Recital day, she said: \"Just like Mom's.\"\n\nWatch the hairbrush.\n\nSend this to a dad doing it alone.\n\n#singledad #girldad #braids #family #discipline"
+    },
+    {
+      "video_branch": "reels/2026-12-08",
+      "video": "m62.mp4",
+      "title": "M62 KITAB",
+      "yt_title": "Two dads never learned to read. One learned for her. #Shorts",
+      "caption": "Two dads. Neither learned to read. 📖\n\nOne practices one page a night. One says \"I'll make up stories.\" Day 30, stuck on one word again. Next night, one more page. Bedtime: he read it to her. Every. Single. Word.\n\nWatch the sticky note.\n\nSend this to someone who's \"too old to learn.\"\n\n#reading #dad #neverstoplearning #family #discipline"
+    }
+  ],
+  "carousels": [],
+  "stories": [],
+  "reels_times": [
+    "08:00",
+    "13:00"
+  ],
+  "_qeyd": "12-08 gece iscisi: analiz 12-08 (M59 avg 27 s rekord; M60 yavas acilis -> reach asagi). M61 Horuk (08:00), M62 Kitab (13:00), ikisi de ilk saniyede boyuk hereket. paylas.yml cron boslugu -> gece push + ikinci push."
+}
