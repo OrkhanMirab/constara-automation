@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-09",
+  "reels": [
+    {
+      "video_branch": "reels/2026-12-09",
+      "video": "m63.mp4",
+      "title": "M63 BESIK",
+      "yt_title": "Two dads-to-be. One built the crib, one board a night. #Shorts",
+      "caption": "Two dads-to-be. Baby due in June. 🍼\n\nOne builds a crib, one board a night. One says \"We'll buy one.\" Day 30, crooked cut again. Next night, he saws again. The baby came home. To a crib he built.\n\nWatch the photo on the wall.\n\nSend this to a dad-to-be.\n\n#dadtobe #woodworking #newdad #family #discipline"
+    },
+    {
+      "video_branch": "reels/2026-12-08",
+      "video": "m61.mp4",
+      "title": "M61 HORUK (FB tekrar)",
+      "platforms": [
+        "facebook"
+      ],
+      "caption": "Two dads. Both raising girls alone. 🎀\n\nOne learns to braid every night, on a doll head. One says \"A ponytail is fine.\" Day 30, tangled again. Next night, he braids again. Recital day, she said: \"Just like Mom's.\"\n\nWatch the hairbrush.\n\nSend this to a dad doing it alone.\n\n#singledad #girldad #braids #family #discipline"
+    },
+    {
+      "video_branch": "reels/2026-12-09",
+      "video": "m64.mp4",
+      "title": "M64 PALTAR",
+      "yt_title": "Grandma left her wedding dress. She sewed it herself. #Shorts",
+      "caption": "Grandma left her wedding dress. 👰\n\nOne granddaughter sews every night. One says \"I'll pay a tailor.\" Day 30, thread snapped again. Next night, she sews again. Her wedding: Grandma's dress. Every stitch, hers.\n\nWatch the tag.\n\nSend this to someone who misses Grandma.\n\n#grandma #weddingdress #sewing #family #discipline"
+    }
+  ],
+  "carousels": [],
+  "stories": [],
+  "reels_times": [
+    "08:00",
+    "08:20",
+    "14:00"
+  ],
+  "_qeyd": "12-09 gece iscisi: 13:00 ardicil 2 gun ilisdi (M60, M62) -> ikinci slot 14:00 sinagi. M61 FB 12-08-de Graph 100/33 xetasi -> yalniz FB-ye tekrar 08:20. paylas.yml cron boslugu -> gece push + ikinci push."
+}
