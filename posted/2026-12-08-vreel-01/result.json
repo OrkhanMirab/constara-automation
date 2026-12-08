@@ -1,0 +1,16 @@
+{
+  "instagram": {
+    "media_id": "17875790547648561",
+    "permalink": "https://www.instagram.com/reel/DgrNDWkyKWl/"
+  },
+  "facebook": {
+    "error": "GET 1773100038190188 -> 400: Unsupported get request. Object with ID '1773100038190188' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api (code 100, sub 33)"
+  },
+  "youtube": {
+    "video_id": "eZChvt5PNa8",
+    "permalink": "https://www.youtube.com/shorts/eZChvt5PNa8",
+    "title": "Two dads raising girls alone. One learned to braid. #Shorts",
+    "privacy": "private"
+  },
+  "posted_at": "2026-12-08T05:01:26.433191+00:00"
+}
