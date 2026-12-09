@@ -32,5 +32,5 @@
     "08:20",
     "14:00"
   ],
-  "_qeyd": "12-09 gece iscisi: 13:00 ardicil 2 gun ilisdi (M60, M62) -> ikinci slot 14:00 sinagi. M61 FB 12-08-de Graph 100/33 xetasi -> yalniz FB-ye tekrar 08:20. paylas.yml cron boslugu -> gece push + ikinci push."
+  "_qeyd": "12-09 gece iscisi: 13:00 ardicil 2 gun ilisdi (M60, M62) -> ikinci slot 14:00 sinagi. M61 FB 12-08-de Graph 100/33 xetasi -> yalniz FB-ye tekrar 08:20. paylas.yml cron boslugu -> gece push + ikinci push. 2-ci push (~02:25 UTC): 14:00 slotunu örtən run növbəsi."
 }
