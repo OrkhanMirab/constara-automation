@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-10",
+  "reels": [
+    {
+      "video_branch": "reels/2026-12-10",
+      "video": "m66.mp4",
+      "title": "M66 QIZILGUL",
+      "yt_title": "She planted roses. He kept them alive. #Shorts",
+      "caption": "She planted roses. Then she was gone. 🌹\n\nOne husband waters them every evening. One says \"What's the point now?\" Day 30, frost killed the buds. Next evening, he waters again. Their 40th anniversary: her roses, still red.\n\nWatch the little sign in the soil.\n\nSend this to someone who misses someone.\n\n#grief #love #roses #marriage #family"
+    },
+    {
+      "video_branch": "reels/2026-12-10",
+      "video": "m65.mp4",
+      "title": "M65 VELOSIPED",
+      "yt_title": "Grandpa's old bike. Fixed every night. Then he let go. #Shorts",
+      "caption": "Grandpa's old bike. Rusting in the garage. 🚲\n\nOne dad fixes it, every night. One says \"We'll buy a new one.\" Day 30, chain snapped again. Next night, he fixes it again. Same bike. Same hand on the seat. Then he let go.\n\nWatch the photo on the frame.\n\nSend this to a dad who still holds the seat.\n\n#dad #fatherandson #bike #family #discipline"
+    }
+  ],
+  "carousels": [],
+  "stories": [],
+  "reels_times": [
+    "08:00",
+    "14:00"
+  ],
+  "_qeyd": "12-10 gece iscisi: 14:00 sinagi 12-09-da baza qaytardi (M64 ~1150) -> 2-ci gun tekrar 14:00. 08:00 sabit. paylas.yml cron boslugu -> gece push + ikinci push."
+}
