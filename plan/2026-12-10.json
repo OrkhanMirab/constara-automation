@@ -22,5 +22,5 @@
     "08:00",
     "14:00"
   ],
-  "_qeyd": "12-10 gece iscisi: 14:00 sinagi 12-09-da baza qaytardi (M64 ~1150) -> 2-ci gun tekrar 14:00. 08:00 sabit. paylas.yml cron boslugu -> gece push + ikinci push."
+  "_qeyd": "12-10 gece iscisi: 14:00 sinagi 12-09-da baza qaytardi (M64 ~1150) -> 2-ci gun tekrar 14:00. 08:00 sabit. paylas.yml cron boslugu -> gece push + ikinci push. 2-ci push: 14:00 slotunu örtən run növbəsi."
 }
