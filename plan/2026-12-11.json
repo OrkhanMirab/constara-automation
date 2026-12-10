@@ -22,5 +22,5 @@
     "08:00",
     "19:00"
   ],
-  "_qeyd": "12-11 gece iscisi: ikinci slot 4 gunden 3-de ilisdi (13:00 x2, 14:00 12-10) -> 19:00 sinagi (11 saat ara). 08:00 sabit. paylas.yml run zenciri: gece push + 2-ci push + 3-cu push (19:00-i ortmek ucun)."
+  "_qeyd": "12-11 gece iscisi: ikinci slot 4 gunden 3-de ilisdi (13:00 x2, 14:00 12-10) -> 19:00 sinagi (11 saat ara). 08:00 sabit. paylas.yml run zenciri: gece push + 2-ci push + 3-cu push (19:00-i ortmek ucun). 2-ci push: run B novbesi."
 }
