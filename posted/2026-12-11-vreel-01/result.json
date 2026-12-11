@@ -1,0 +1,16 @@
+{
+  "instagram": {
+    "error": "video upload -> HTTP 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}"
+  },
+  "facebook": {
+    "video_id": "2356953548214528",
+    "permalink": "https://www.facebook.com/reel/2356953548214528/"
+  },
+  "youtube": {
+    "video_id": "4c6TyHoycGQ",
+    "permalink": "https://www.youtube.com/shorts/4c6TyHoycGQ",
+    "title": "Grandpa never let him win. Game 1,412. #Shorts",
+    "privacy": "private"
+  },
+  "posted_at": "2026-12-11T05:02:37.937286+00:00"
+}
