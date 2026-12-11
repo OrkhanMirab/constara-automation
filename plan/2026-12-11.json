@@ -10,6 +10,15 @@
     },
     {
       "video_branch": "reels/2026-12-11",
+      "video": "m68.mp4",
+      "title": "M68 SAHMAT (IG tekrar)",
+      "caption": "Grandpa never let him win. ♟️\n\nOne boy plays him every day. One says \"He always wins. I quit.\" Day 30, checkmate again. Next day, he sets up the board. Game 1,412: checkmate. Grandpa smiled and handed him the king.\n\nWatch the notebook.\n\nSend this to someone who never let you win.\n\n#grandpa #chess #family #discipline #neverquit",
+      "platforms": [
+        "instagram"
+      ]
+    },
+    {
+      "video_branch": "reels/2026-12-11",
       "video": "m67.mp4",
       "title": "M67 COREK",
       "yt_title": "Nana's bread starter. Fed every morning since 1962. #Shorts",
@@ -20,7 +29,8 @@
   "stories": [],
   "reels_times": [
     "08:00",
+    "09:30",
     "19:00"
   ],
-  "_qeyd": "12-11 gece iscisi: ikinci slot 4 gunden 3-de ilisdi (13:00 x2, 14:00 12-10) -> 19:00 sinagi (11 saat ara). 08:00 sabit. paylas.yml run zenciri: gece push + 2-ci push + 3-cu push (19:00-i ortmek ucun). 2-ci push: run B novbesi. 3-cu push: 19:00 slotunu orten run C. 4-cu push: B cron ile legv olundu, 19:00 ucun run."
+  "_qeyd": "12-11 gece iscisi: ikinci slot 4 gunden 3-de ilisdi (13:00 x2, 14:00 12-10) -> 19:00 sinagi (11 saat ara). 08:00 sabit. paylas.yml run zenciri: gece push + 2-ci push + 3-cu push (19:00-i ortmek ucun). 2-ci push: run B novbesi. 3-cu push: 19:00 slotunu orten run C. 4-cu push: B cron ile legv olundu, 19:00 ucun run. 5-ci push: 08:00 IG ProcessingFailedError -> M68 yalniz IG-ye 09:30 tekrar."
 }
