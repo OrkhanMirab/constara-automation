@@ -22,5 +22,5 @@
     "08:00",
     "19:00"
   ],
-  "_qeyd": "12-12 gece iscisi: 19:00 ilkin musbet (M67 ilismedi) -> 08:00 + 19:00 tekrar (n=2). paylas.yml run zenciri: gece push + run baslayanda elave push-lar."
+  "_qeyd": "12-12 gece iscisi: 19:00 ilkin musbet (M67 ilismedi) -> 08:00 + 19:00 tekrar (n=2). paylas.yml run zenciri: gece push + run baslayanda elave push-lar. zencir push 1."
 }
