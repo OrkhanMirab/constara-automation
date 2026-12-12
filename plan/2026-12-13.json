@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-13",
+  "reels": [
+    {
+      "video_branch": "reels/2026-12-13",
+      "video": "m71.mp4",
+      "title": "M71 TIKIS",
+      "yt_title": "Mom sewed her own wedding dress. So did I. #Shorts",
+      "caption": "Mom sewed her own wedding dress. 🧵\n\nOne daughter sews on Mom's old machine every day. One says \"I'll just buy one.\" Day 30, the thread snapped. The order came wrong. Next evening, she sews again. A year later: Mom sewed her wedding dress. So did I.\n\nRead the label.\n\nSend this to someone who makes things by hand.\n\n#sewing #mom #wedding #handmade #discipline"
+    },
+    {
+      "video_branch": "reels/2026-12-13",
+      "video": "m72.mp4",
+      "title": "M72 BALIQ",
+      "yt_title": "He won't remember the fish. He'll remember Dad came. #Shorts",
+      "caption": "Two dads promised: \"We'll go fishing.\" 🎣\n\nOne practices casting every evening. One says \"Next weekend.\" Day 30, the line tangled. Summer was almost gone. Next evening, he casts again.\n\nHe won't remember the fish. He'll remember Dad came.\n\nLook inside the tackle box.\n\nSend this to a dad who shows up.\n\n#fishing #dad #fatherandson #promise #discipline"
+    }
+  ],
+  "carousels": [],
+  "stories": [],
+  "reels_times": [
+    "08:00",
+    "19:00"
+  ],
+  "_qeyd": "12-13 gece iscisi: 19:00 2/2 ilismedi -> ikinci slot qaydasi 19:00. paylas.yml run zenciri: gece push + run baslayanda elave push-lar."
+}
