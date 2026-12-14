@@ -10,6 +10,17 @@
     },
     {
       "video_branch": "reels/2026-12-14",
+      "video": "m73.mp4",
+      "title": "M73 RAQS (IG+FB tekrar)",
+      "yt_title": "He learned to walk holding her hands. She learned to dance holding his. #Shorts",
+      "caption": "Two moms promised: \"I'll dance at your wedding.\" 💃\n\nOne practices every evening — with a broom. One says \"I can't dance.\" Day 30, she tripped again. The invitation came. Next evening, she dances again.\n\nHe learned to walk holding her hands. She learned to dance holding his.\n\nRead the note on the invitation.\n\nSend this to your mom.\n\n#mom #motherandson #wedding #dance #discipline",
+      "platforms": [
+        "instagram",
+        "facebook"
+      ]
+    },
+    {
+      "video_branch": "reels/2026-12-14",
       "video": "m74.mp4",
       "title": "M74 UCURTMA",
       "yt_title": "The wind comes back every spring. She's only seven once. #Shorts",
@@ -20,7 +31,8 @@
   "stories": [],
   "reels_times": [
     "08:00",
+    "10:00",
     "19:00"
   ],
-  "_qeyd": "12-14 gece iscisi: M72 eng rekordu -> valideyn sozu cercivesi iki slotda. Ikinci slot 19:00 (3/3). zencir push 1."
+  "_qeyd": "12-14 gece iscisi: M72 eng rekordu -> valideyn sozu cercivesi iki slotda. Ikinci slot 19:00 (3/3). zencir push 1. 08:00 IG 500 + FB ProcessingFailedError -> M73 yalniz IG+FB-ye 10:00 tekrar."
 }
