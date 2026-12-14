@@ -1,0 +1,15 @@
+{
+  "instagram": {
+    "error": "POST 17841438908470809/media -> 500: An unknown error has occurred. (code 1, sub None)"
+  },
+  "facebook": {
+    "error": "video upload -> HTTP 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}"
+  },
+  "youtube": {
+    "video_id": "wNgCwcviA8w",
+    "permalink": "https://www.youtube.com/shorts/wNgCwcviA8w",
+    "title": "He learned to walk holding her hands. She learned to dance holding his. #Shorts",
+    "privacy": "private"
+  },
+  "posted_at": "2026-12-14T05:03:18.995204+00:00"
+}
