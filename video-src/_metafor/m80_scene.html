@@ -500,7 +500,7 @@ function noTimePanel(t) {
   X.fillStyle = '#7ABF6A'; X.save(); X.translate(sx(1.3), sy(.84)); X.rotate(-.08); X.fillRect(0, -16, 70, 30); X.fillStyle = '#2E6A2A'; X.font = 'bold 18px MO'; X.fillText('$5', 18, 6); X.restore();
   X.fillStyle = '#8A93A8'; X.beginPath(); X.roundRect(sx(1.65), sy(1.04), .35 * C.s, .22 * C.s, 8); X.fill();
   X.fillStyle = 'rgba(255,255,255,.92)'; X.beginPath(); X.roundRect(sx(.95), sy(1.75), 1.25 * C.s, .26 * C.s, 10); X.fill();
-  X.fillStyle = late ? '#D8402B' : '#4A5468'; X.font = 'bold 21px MO'; X.textAlign = 'center'; X.fillText(`LUNCH MONEY: $${5 * d}`, sx(.95) + .625 * C.s, sy(1.75) + .17 * C.s);
+  X.fillStyle = late ? '#D8402B' : '#4A5468'; X.font = 'bold 21px MO'; X.textAlign = 'center'; X.fillText(`LUNCH MONEY: $${5 * Math.max(1, Math.round(d))}`, sx(.95) + .625 * C.s, sy(1.75) + .17 * C.s);
   const ph = couchScene(t, PAL_NT, '#8AB4FF');
   if (r === 0 && t > 4.6) bubble(t, ph, ['NO TIME TODAY.', 'BUY SOMETHING.', "I'M LATE."][Math.floor(t / 1.3) % 3], 1.3, '#6B7385');
   counterPill(P2, `NOTES PACKED: 0`, '#FFB4A8');
