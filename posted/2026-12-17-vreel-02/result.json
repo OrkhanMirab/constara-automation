@@ -1,0 +1,16 @@
+{
+  "instagram": {
+    "error": "video upload -> HTTP 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}"
+  },
+  "facebook": {
+    "video_id": "4544744865792535",
+    "permalink": "https://www.facebook.com/reel/4544744865792535/"
+  },
+  "youtube": {
+    "video_id": "j_CgiU1fR5Y",
+    "permalink": "https://www.youtube.com/shorts/j_CgiU1fR5Y",
+    "title": "He thought it was just lunch. She kept every note. #Shorts",
+    "privacy": "private"
+  },
+  "posted_at": "2026-12-17T10:02:11.590997+00:00"
+}
