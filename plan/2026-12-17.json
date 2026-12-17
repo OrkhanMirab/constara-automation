@@ -24,6 +24,16 @@
       "platforms": [
         "instagram"
       ]
+    },
+    {
+      "video_branch": "reels/2026-12-17",
+      "video": "m80b.mp4",
+      "title": "M80 QEYD (IG tekrar 2, yeniden kodlanib)",
+      "yt_title": "He thought it was just lunch. She kept every note. #Shorts",
+      "caption": "Every morning, a note in her lunchbox. ✏️\n\nA sun. A heart. \"Have a great day!\" Day 30, he overslept — and she noticed. Next morning, he drew two.\n\nHe thought it was just lunch. She kept every note.\n\nSend this to a dad who does the little things.\n\n#dad #daughter #fatherhood #littlethings #discipline",
+      "platforms": [
+        "instagram"
+      ]
     }
   ],
   "carousels": [],
@@ -31,7 +41,8 @@
   "reels_times": [
     "08:00",
     "13:00",
-    "14:30"
+    "14:30",
+    "17:00"
   ],
-  "_qeyd": "12-17 gece iscisi: M77 (08:00) bazaya qayitdi, M78 (19:00) yene ~120. Ilisen 7 videonun 6-si gunun 2-ci postu -> 2-ci slot 13:00-a (12-03..09-da isleyen saat). 2-ci slot yene ilisse -> gunde 1 Reels teklifi. zencir push 1. zencir push 2. 13:00 IG ProcessingFailedError -> M80 yalniz IG-ye 14:30 tekrar."
+  "_qeyd": "12-17 gece iscisi: M77 (08:00) bazaya qayitdi, M78 (19:00) yene ~120. Ilisen 7 videonun 6-si gunun 2-ci postu -> 2-ci slot 13:00-a (12-03..09-da isleyen saat). 2-ci slot yene ilisse -> gunde 1 Reels teklifi. zencir push 1. zencir push 2. 13:00 IG ProcessingFailedError -> M80 yalniz IG-ye 14:30 tekrar. 14:30 yene ProcessingFailedError -> m80b (48kHz, yeniden kodlama) 17:00 son cehd."
 }
