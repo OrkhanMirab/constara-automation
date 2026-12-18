@@ -1,0 +1,4 @@
+{
+  "error": "hazirlama: CalledProcessError: Command '['git', 'fetch', '-q', '--depth', '1', 'origin', '+refs/heads/reels/2026-12-18:refs/remotes/origin/reels/2026-12-18']' returned non-zero exit status 128.",
+  "failed_at": "2026-12-18T12:04:44.309634+00:00"
+}
