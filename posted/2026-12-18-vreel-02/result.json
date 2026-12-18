@@ -1,0 +1,16 @@
+{
+  "instagram": {
+    "error": "video upload -> HTTP 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}"
+  },
+  "facebook": {
+    "video_id": "1910265217093161",
+    "permalink": "https://www.facebook.com/reel/1910265217093161/"
+  },
+  "youtube": {
+    "video_id": "GXTQtiQF6Xo",
+    "permalink": "https://www.youtube.com/shorts/GXTQtiQF6Xo",
+    "title": "His hands were too big for braids. He learned anyway. #Shorts",
+    "privacy": "private"
+  },
+  "posted_at": "2026-12-18T10:01:49.977950+00:00"
+}
