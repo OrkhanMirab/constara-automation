@@ -505,9 +505,9 @@ function signerPanel(t) {
   if (on || (!st.pre && st.dt - st.dur < 1.2)) {
     const ss = signState(st), fade = on ? 1 : 1 - seg(st.dt - st.dur, .9, 1.2);
     X.save(); X.globalAlpha = fade; handCard(PX + 790, P1 + 270, .82, ss.shp, ss.letter, ss.word, ss.wrong, ss.done && !st.miss ? .8 : 0); X.restore();
-    if (ss.wrong) { const v = st.dt - (st.dur * .86 * 2 / 3 + st.dur * .86 / 3 * .25); if (v > 0 && v < 2.2) pop('WRONG SIGN ✗', '#D8402B', sx(.0), sy(2.15) - v * 10, 1 - seg(v, 1.8, 2.2)); }
+    if (ss.wrong) { const v = st.dt - (st.dur * .86 * 2 / 3 + st.dur * .86 / 3 * .25); if (v > 0 && v < 2.2) pop('WRONG SIGN ✗', '#D8402B', sx(.4), sy(2.15) - v * 10, 1 - seg(v, 1.8, 2.2)); }
   }
-  if (!st.pre && !st.miss && !on) { const v = st.dt - st.dur; if (v < 1.1) pop(st.acc > .9 ? 'HE UNDERSTOOD ✓' : 'NEW SIGN ✓', '#22B86C', sx(.0), sy(2.15) - v * 40, 1 - seg(v, .8, 1.1)); }
+  if (!st.pre && !st.miss && !on) { const v = st.dt - st.dur; if (v < 1.1) pop(st.acc > .9 ? 'HE UNDERSTOOD ✓' : 'NEW SIGN ✓', '#22B86C', sx(.4), sy(2.15) - v * 40, 1 - seg(v, .8, 1.1)); }
   counterPill(P1, `SIGNS: ${signs}`, '#9CF5C4');
 }
 function lipsPanel(t) {
