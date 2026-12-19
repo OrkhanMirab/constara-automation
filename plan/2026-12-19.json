@@ -4,7 +4,8 @@
   "stories": [],
   "reels_times": [
     "13:00",
-    "17:00"
+    "17:00",
+    "18:20"
   ],
   "_qeyd": "12-19 gece iscisi: M81 (aile deyil, 08:00) ilisdi, M82 (aile, 17:00 IG) bazaya catdi -> hesab bloklu deyil; erken avg izleme esas siqnal. Iki aile videosu (valideyn usaq ucun ince bacariq oyrenir), saatlar 13:00 + 17:00. zencir push 1. zencir push 2.",
   "reels": [
@@ -21,6 +22,16 @@
       "title": "M84 PANCAKE",
       "yt_title": "She only stays two days a week. He makes them count. #Shorts",
       "caption": "\"Mom, can I stay at your house this weekend?\" 🥞\n\nShe only stays with him every other weekend. Every night he practiced pancakes anyway. Day 30, one hit the floor again. Then he found her note. Next night, he flipped again.\n\nShe only stays two days a week. He makes them count.\n\nSend this to a dad who makes it count.\n\n#dad #daughter #coparenting #fatherhood #pancakes"
+    },
+    {
+      "video_branch": "reels/2026-12-19",
+      "video": "m84b.mp4",
+      "title": "M84 PANCAKE (IG tekrar)",
+      "yt_title": "She only stays two days a week. He makes them count. #Shorts",
+      "caption": "\"Mom, can I stay at your house this weekend?\" 🥞\n\nShe only stays with him every other weekend. Every night he practiced pancakes anyway. Day 30, one hit the floor again. Then he found her note. Next night, he flipped again.\n\nShe only stays two days a week. He makes them count.\n\nSend this to a dad who makes it count.\n\n#dad #daughter #coparenting #fatherhood #pancakes",
+      "platforms": [
+        "instagram"
+      ]
     }
   ]
 }
