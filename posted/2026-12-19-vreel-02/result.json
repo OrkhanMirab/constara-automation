@@ -1,0 +1,16 @@
+{
+  "instagram": {
+    "error": "video upload -> HTTP 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}"
+  },
+  "facebook": {
+    "video_id": "1520087900003853",
+    "permalink": "https://www.facebook.com/reel/1520087900003853/"
+  },
+  "youtube": {
+    "video_id": "PgseGY49EtY",
+    "permalink": "https://www.youtube.com/shorts/PgseGY49EtY",
+    "title": "She only stays two days a week. He makes them count. #Shorts",
+    "privacy": "private"
+  },
+  "posted_at": "2026-12-19T14:02:54.469131+00:00"
+}
