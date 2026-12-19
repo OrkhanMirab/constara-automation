@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-20",
+  "carousels": [],
+  "stories": [],
+  "reels_times": [
+    "08:00",
+    "19:00"
+  ],
+  "_qeyd": "12-20 gece iscisi: M83/M84 erken test hovuzunda (avg 12.4 / 9.1 s). Iki aile videosu, soyuq acilis usagin sitati ile; saatlar 08:00 + 19:00. Kodlama crf 23 level 4.1 (IG ProcessingFailedError duzelisi).",
+  "reels": [
+    {
+      "video_branch": "reels/2026-12-20",
+      "video": "m85.mp4",
+      "title": "M85 NAGIL",
+      "yt_title": "He's 3,000 km away. She still tucks him in. #Shorts",
+      "caption": "\"Grandma, I forgot your voice.\" — Sam, 6 📞\n\nHer grandson moved 3,000 km away. Every night she practiced video calls with steps she wrote on a sticky note. Day 30, the call failed again. Then a postcard came in the mail. Next night, she tapped green again.\n\nHe's 3,000 km away. She still tucks him in.\n\nSend this to a grandma who never gave up.\n\n#grandma #grandparents #family #longdistance #love"
+    },
+    {
+      "video_branch": "reels/2026-12-20",
+      "video": "m86.mp4",
+      "title": "M86 SEHR",
+      "yt_title": "He couldn't make him better. He could make him laugh. #Shorts",
+      "caption": "\"My dad doesn't smile anymore.\" — Max, 7 🪙\n\nHis son was in the hospital. Every night he practiced one coin trick at the kitchen table. Day 30, the coin fell again. Then he saw his son's drawing. Next night, he picked up the coin.\n\nHe couldn't make him better. He could make him laugh.\n\nSend this to a dad who keeps him smiling.\n\n#dad #fatherhood #magic #hospital #love"
+    }
+  ]
+}
