@@ -6,7 +6,7 @@
     "13:00",
     "17:00"
   ],
-  "_qeyd": "12-19 gece iscisi: M81 (aile deyil, 08:00) ilisdi, M82 (aile, 17:00 IG) bazaya catdi -> hesab bloklu deyil; erken avg izleme esas siqnal. Iki aile videosu (valideyn usaq ucun ince bacariq oyrenir), saatlar 13:00 + 17:00.",
+  "_qeyd": "12-19 gece iscisi: M81 (aile deyil, 08:00) ilisdi, M82 (aile, 17:00 IG) bazaya catdi -> hesab bloklu deyil; erken avg izleme esas siqnal. Iki aile videosu (valideyn usaq ucun ince bacariq oyrenir), saatlar 13:00 + 17:00. zencir push 1.",
   "reels": [
     {
       "video_branch": "reels/2026-12-19",
