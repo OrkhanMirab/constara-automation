@@ -6,7 +6,7 @@
     "08:00",
     "19:00"
   ],
-  "_qeyd": "12-20 gece iscisi: M83/M84 erken test hovuzunda (avg 12.4 / 9.1 s). Iki aile videosu, soyuq acilis usagin sitati ile; saatlar 08:00 + 19:00. Kodlama crf 23 level 4.1 (IG ProcessingFailedError duzelisi).",
+  "_qeyd": "12-20 gece iscisi: M83/M84 erken test hovuzunda (avg 12.4 / 9.1 s). Iki aile videosu, soyuq acilis usagin sitati ile; saatlar 08:00 + 19:00. Kodlama crf 23 level 4.1 (IG ProcessingFailedError duzelisi). zencir push 1.",
   "reels": [
     {
       "video_branch": "reels/2026-12-20",
