@@ -4,9 +4,10 @@
   "stories": [],
   "reels_times": [
     "08:00",
-    "19:00"
+    "19:00",
+    "12:30"
   ],
-  "_qeyd": "12-21 gece iscisi: M83-M86 ardicil 4 video test hovuzunda. A/B: 08:00 M88 soyuq acilissiz (ilk 1 s yixilma), 19:00 M87 soyuq acilisla (usagin sitati). zencir push 1.",
+  "_qeyd": "12-21 gece iscisi: M83-M86 ardicil 4 video test hovuzunda. A/B: 08:00 M88 soyuq acilissiz (ilk 1 s yixilma), 19:00 M87 soyuq acilisla (usagin sitati). zencir push 1. vreel-03 = M88 yalniz FB tekrar (05:01 FB status GET 400 code100/33).",
   "reels": [
     {
       "video_branch": "reels/2026-12-21",
@@ -21,6 +22,16 @@
       "title": "M87 TORT",
       "yt_title": "Same cake. Same name. New hands. #Shorts",
       "caption": "\"Mom always wrote my name.\" — Lily, 6 🎂\n\nHe was raising his daughter alone. Every night he practiced writing her name in icing. Day 30, the letters melted again. Then he found her mom's recipe card. Next night, he tried again.\n\nSame cake. Same name. New hands.\n\nSend this to a dad who does it all.\n\n#dad #singledad #birthday #family #love"
+    },
+    {
+      "video_branch": "reels/2026-12-21",
+      "video": "m88.mp4",
+      "title": "M88 BUZ (FB tekrar)",
+      "yt_title": "She fell a hundred times so she'd never just watch. #Shorts",
+      "caption": "\"Mom, you can just watch.\" — Emma, 9 ⛸️\n\nHer daughter's school had a family skate night. She had never skated. Every night she went to the empty rink and fell. Day 30, she fell again. Then she found the note on the fridge. Next night, she laced up again.\n\nShe fell a hundred times so she'd never just watch.\n\nSend this to a mom who never just watches.\n\n#mom #motherhood #iceskating #family #love",
+      "platforms": [
+        "facebook"
+      ]
     }
   ]
 }
