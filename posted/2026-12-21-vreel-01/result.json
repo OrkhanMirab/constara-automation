@@ -1,0 +1,16 @@
+{
+  "instagram": {
+    "media_id": "18024987767971062",
+    "permalink": "https://www.instagram.com/reel/DhMra5KsD2Q/"
+  },
+  "facebook": {
+    "error": "GET 1200052242531001 -> 400: Unsupported get request. Object with ID '1200052242531001' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api (code 100, sub 33)"
+  },
+  "youtube": {
+    "video_id": "o0IPBseRXP8",
+    "permalink": "https://www.youtube.com/shorts/o0IPBseRXP8",
+    "title": "She fell a hundred times so she'd never just watch. #Shorts",
+    "privacy": "private"
+  },
+  "posted_at": "2026-12-21T05:01:46.726232+00:00"
+}
