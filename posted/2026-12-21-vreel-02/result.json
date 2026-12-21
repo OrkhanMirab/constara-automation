@@ -1,0 +1,16 @@
+{
+  "instagram": {
+    "error": "video upload -> HTTP 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}"
+  },
+  "facebook": {
+    "video_id": "1854209012521504",
+    "permalink": "https://www.facebook.com/reel/1854209012521504/"
+  },
+  "youtube": {
+    "video_id": "SqDrgaPxtBQ",
+    "permalink": "https://www.youtube.com/shorts/SqDrgaPxtBQ",
+    "title": "Same cake. Same name. New hands. #Shorts",
+    "privacy": "private"
+  },
+  "posted_at": "2026-12-21T16:02:48.718537+00:00"
+}
