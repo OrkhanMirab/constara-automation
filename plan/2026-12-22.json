@@ -6,7 +6,7 @@
     "08:00",
     "14:00"
   ],
-  "_qeyd": "12-22 gece iscisi: M83-M88 ardicil 6 video test hovuzunda; soyuq acilis reach-i deyismedi, amma M87-de avg 14.5 s. 08:00 M89 soyuq acilissiz, 14:00 M90 soyuq acilisla (ikinci slot 19:00 -> 14:00 sinaq).",
+  "_qeyd": "12-22 gece iscisi: M83-M88 ardicil 6 video test hovuzunda; soyuq acilis reach-i deyismedi, amma M87-de avg 14.5 s. 08:00 M89 soyuq acilissiz, 14:00 M90 soyuq acilisla (ikinci slot 19:00 -> 14:00 sinaq). zencir push 1.",
   "reels": [
     {
       "video_branch": "reels/2026-12-22",
