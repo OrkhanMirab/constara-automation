@@ -4,9 +4,10 @@
   "stories": [],
   "reels_times": [
     "08:00",
-    "14:00"
+    "14:00",
+    "10:30"
   ],
-  "_qeyd": "12-22 gece iscisi: M83-M88 ardicil 6 video test hovuzunda; soyuq acilis reach-i deyismedi, amma M87-de avg 14.5 s. 08:00 M89 soyuq acilissiz, 14:00 M90 soyuq acilisla (ikinci slot 19:00 -> 14:00 sinaq). zencir push 1.",
+  "_qeyd": "12-22 gece iscisi: M83-M88 ardicil 6 video test hovuzunda; soyuq acilis reach-i deyismedi, amma M87-de avg 14.5 s. 08:00 M89 soyuq acilissiz, 14:00 M90 soyuq acilisla (ikinci slot 19:00 -> 14:00 sinaq). zencir push 1. M89 IG ProcessingFailedError -> m89b yeniden kodlandi, 10:30 yalniz IG.",
   "reels": [
     {
       "video_branch": "reels/2026-12-22",
@@ -21,6 +22,16 @@
       "title": "M90 DIVAR",
       "yt_title": "She only ever looked up. So he climbed. #Shorts",
       "caption": "\"Daddy, race me to the top?\" — Zoe, 8 🧗\n\nHer birthday party was at a climbing gym. He had never climbed. Every night he went back to the wall and fell. Day 30, he fell again. Then he read her invitation. Next night, he chalked up again.\n\nShe only ever looked up. So he climbed.\n\nSend this to a dad who climbed for someone.\n\n#dad #fatherhood #climbing #family #love"
+    },
+    {
+      "video_branch": "reels/2026-12-22",
+      "video": "m89b.mp4",
+      "title": "M89 HOVUZ (IG tekrar)",
+      "yt_title": "She jumped. He was already there. #Shorts",
+      "caption": "\"Daddy, will you catch me?\" — Mia, 5 🏊\n\nHe never learned to swim. His daughter started swim class. Every night he went to the empty pool and sank. Day 30, he sank again. Then he found her drawing by the pool. Next night, he got back in.\n\nShe jumped. He was already there.\n\nSend this to a dad who's always there.\n\n#dad #fatherhood #swimming #family #love",
+      "platforms": [
+        "instagram"
+      ]
     }
   ]
 }
