@@ -1,0 +1,16 @@
+{
+  "instagram": {
+    "error": "video upload -> HTTP 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}"
+  },
+  "facebook": {
+    "video_id": "1040207109142369",
+    "permalink": "https://www.facebook.com/reel/1040207109142369/"
+  },
+  "youtube": {
+    "video_id": "hBvEbJEJdug",
+    "permalink": "https://www.youtube.com/shorts/hBvEbJEJdug",
+    "title": "She jumped. He was already there. #Shorts",
+    "privacy": "private"
+  },
+  "posted_at": "2026-12-22T05:01:48.165420+00:00"
+}
