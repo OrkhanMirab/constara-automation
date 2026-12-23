@@ -1,0 +1,16 @@
+{
+  "instagram": {
+    "media_id": "18664706443054505",
+    "permalink": "https://www.instagram.com/reel/DhSXclTqnWR/"
+  },
+  "facebook": {
+    "error": "GET 1080021801779765 -> 400: Unsupported get request. Object with ID '1080021801779765' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api (code 100, sub 33)"
+  },
+  "youtube": {
+    "video_id": "0PjIf7q9rYc",
+    "permalink": "https://www.youtube.com/shorts/0PjIf7q9rYc",
+    "title": "40 steps. He trained a year for them. #Shorts",
+    "privacy": "private"
+  },
+  "posted_at": "2026-12-23T10:02:53.260469+00:00"
+}
