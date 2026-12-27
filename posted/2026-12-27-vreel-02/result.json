@@ -1,0 +1,16 @@
+{
+  "instagram": {
+    "error": "video upload -> HTTP 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}"
+  },
+  "facebook": {
+    "video_id": "1647805423327279",
+    "permalink": "https://www.facebook.com/reel/1647805423327279/"
+  },
+  "youtube": {
+    "video_id": "Jn-Hnn93UHw",
+    "permalink": "https://www.youtube.com/shorts/Jn-Hnn93UHw",
+    "title": "She did one cartwheel. He fell 300 times for it. #Shorts",
+    "privacy": "private"
+  },
+  "posted_at": "2026-12-27T16:02:05.204728+00:00"
+}
