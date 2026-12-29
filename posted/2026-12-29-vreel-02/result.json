@@ -1,0 +1,16 @@
+{
+  "instagram": {
+    "error": "video upload -> HTTP 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}"
+  },
+  "facebook": {
+    "video_id": "1074020449062019",
+    "permalink": "https://www.facebook.com/reel/1074020449062019/"
+  },
+  "youtube": {
+    "video_id": "oKHLTaIEJpc",
+    "permalink": "https://www.youtube.com/shorts/oKHLTaIEJpc",
+    "title": "He saw a shooting star. She built 200 fallen tents for it. #Shorts",
+    "privacy": "private"
+  },
+  "posted_at": "2026-12-29T16:01:37.325563+00:00"
+}
